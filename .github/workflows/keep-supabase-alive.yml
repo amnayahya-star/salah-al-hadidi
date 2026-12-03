@@ -1,0 +1,22 @@
+name: Keep Supabase Sanctuary Active
+
+on:
+  schedule:
+    # Runs every 3 days at 08:00 UTC so Supabase Free Tier never auto-pauses
+    - cron: '0 8 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send lightweight read-only keep-alive query
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "https://mcvaytgsabnqumdeftbc.supabase.co/rest/v1/books?select=id&limit=1" \
+            -H "apikey: sb_publishable_RPmbJlkmcyE2mifhwCVoMA_SqgKhE6I")
+          echo "Supabase keep-alive HTTP status: $STATUS"
+          if [ "$STATUS" -lt 200 ] || [ "$STATUS" -ge 300 ]; then
+            echo "Unexpected HTTP status from Supabase: $STATUS"
+            exit 1
+          fi
