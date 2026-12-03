@@ -48,6 +48,10 @@ create table if not exists public.site_meta (
 );
 
 -- 4. Enable Row-Level Security (RLS) so visitors can ONLY listen to public items
+grant usage on schema public to anon, authenticated;
+grant select on public.voices, public.books, public.site_meta to anon;
+grant select, insert, update, delete on public.voices, public.books, public.site_meta to authenticated;
+
 alter table public.voices enable row level security;
 alter table public.books enable row level security;
 alter table public.site_meta enable row level security;
@@ -108,6 +112,14 @@ drop policy if exists "Author uploads audio and media" on storage.objects;
 create policy "Author uploads audio and media"
   on storage.objects for insert
   with check (
+    bucket_id in ('voice-recordings', 'author-media')
+    and auth.role() = 'authenticated'
+  );
+
+drop policy if exists "Author updates audio and media" on storage.objects;
+create policy "Author updates audio and media"
+  on storage.objects for update
+  using (
     bucket_id in ('voice-recordings', 'author-media')
     and auth.role() = 'authenticated'
   );

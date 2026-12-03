@@ -10,9 +10,9 @@
    ========================================================================== */
 
 export const SITE_CONFIG = {
-  // Paste your Supabase credentials here when deploying to Vercel / Netlify:
-  supabaseUrl: '',       // e.g. 'https://your-project-id.supabase.co'
-  supabaseAnonKey: '',   // e.g. 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+  // Live Supabase Cloud Configuration (Sayed Salah Al-Hadidi Sanctuary)
+  supabaseUrl: 'https://mcvaytgsabnqumdeftbc.supabase.co',
+  supabaseAnonKey: 'sb_publishable_RPmbJlkmcyE2mifhwCVoMA_SqgKhE6I',
 
   // Storage bucket names (created automatically by supabase/setup.sql)
   audioBucket: 'voice-recordings',

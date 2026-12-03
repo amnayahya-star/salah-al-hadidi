@@ -87,12 +87,17 @@ async function idbSetMeta(key, value) {
    Supabase REST + Storage Helpers (Cloud Production Mode)
    -------------------------------------------------------------------------- */
 function supabaseHeaders(extra = {}) {
-  const token = AuthorAuth.getAccessToken() || SITE_CONFIG.supabaseAnonKey;
-  return {
+  const token = AuthorAuth.getAccessToken();
+  const headers = {
     apikey: SITE_CONFIG.supabaseAnonKey,
-    Authorization: `Bearer ${token}`,
     ...extra
   };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  } else if (SITE_CONFIG.supabaseAnonKey.startsWith('eyJ')) {
+    headers.Authorization = `Bearer ${SITE_CONFIG.supabaseAnonKey}`;
+  }
+  return headers;
 }
 
 function mapVoiceFromCloud(row) {
@@ -230,6 +235,9 @@ export const SanctuaryStorage = {
       );
       if (!res.ok) return SEED_VOICE_ENTRIES.map((v) => ({ ...v, isPrivate: false }));
       const rows = await res.json();
+      if (!rows || rows.length === 0) {
+        return SEED_VOICE_ENTRIES.map((v) => ({ ...v, isPrivate: false }));
+      }
       const mapped = rows.map(mapVoiceFromCloud);
       return includePrivate ? mapped : mapped.filter((v) => !v.isPrivate);
     }
