@@ -651,8 +651,16 @@
         </form>
       </div>
 
-      <!-- TAB 2: Manage Books -->
+      <!-- TAB 2: Manage Books (Add, Edit, Delete, Upload Book Cover) -->
       <div id="studioPaneBooks" style="display:none;">
+        <div class="edit-mode-banner" id="bookEditBanner" style="display:none;">
+          <div>
+            <span data-i18n="studio.editingBookBanner">أنت تعدّل الآن الكتاب:</span>
+            <strong id="bookEditBannerTitle"></strong>
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" id="cancelBookEditBtn" data-i18n="studio.cancelEditBtn">إلغاء التعديل</button>
+        </div>
+
         <form id="addBookForm" class="form-grid">
           <div class="form-row-2">
             <div class="form-field">
@@ -676,6 +684,31 @@
             </div>
           </div>
 
+          <!-- Book Cover Image Uploader -->
+          <div class="form-field">
+            <span class="form-label" data-i18n="studio.bookCoverLabel">صورة غلاف الكتاب (اختياري)</span>
+            <div class="book-cover-uploader">
+              <div class="book-cover-thumb" id="bookCoverThumb">
+                <img id="bookCoverPreviewImg" src="" alt="" style="display:none;" />
+                <span id="bookCoverPlaceholder" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="book-cover-uploader-info">
+                <p class="form-hint" data-i18n="studio.bookCoverHint"></p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                  <label class="btn btn--outline btn--sm" for="bookCoverInput" style="cursor:pointer;">
+                    <input type="file" id="bookCoverInput" accept="image/*" hidden />
+                    <span data-i18n="studio.bookCoverChoose">اختيار صورة للغلاف</span>
+                  </label>
+                  <button type="button" class="btn btn--outline btn--sm" id="bookCoverClearBtn" style="display:none;" data-i18n="studio.bookCoverRemove">إزالة الصورة</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="form-field">
             <label class="form-label" for="bookDescInput" data-i18n="studio.bookDescAr"></label>
             <textarea id="bookDescInput" class="form-textarea" rows="3" required></textarea>
@@ -686,10 +719,16 @@
             <textarea id="bookExcerptInput" class="form-textarea" rows="2"></textarea>
           </div>
 
-          <button type="submit" class="btn btn--primary" style="width:100%;">
+          <button type="submit" class="btn btn--primary" id="saveBookSubmitBtn" style="width:100%;">
             <span data-i18n="studio.addBookSave">إضافة الكتاب إلى المكتبة</span>
           </button>
         </form>
+
+        <!-- Quick Manage Existing Books List inside Studio -->
+        <div class="studio-books-list-wrap" id="studioBooksListWrap">
+          <h3 class="form-label" style="margin-bottom:10px;" data-i18n="studio.existingBooksTitle">الكتب الحالية في المكتبة</h3>
+          <div class="studio-books-list" id="studioBooksList"></div>
+        </div>
       </div>
 
       <!-- TAB 3: Security (PIN), Cloud Status, Backup & Portrait -->

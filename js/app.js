@@ -38,6 +38,9 @@ const state = {
   pendingBlob: null,
   pendingDuration: 0,
   pendingWaveform: null,
+  editingBookId: null,
+  pendingBookCoverFile: null,
+  bookCoverCleared: false,
   pinBuffer: ''
 };
 
@@ -51,6 +54,7 @@ const ICONS = {
   share: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
   lock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
   unlock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`,
+  edit: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
   trash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>`,
   pillars: [
     `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
@@ -501,18 +505,43 @@ function renderVoiceGrid() {
 }
 
 /* --------------------------------------------------------------------------
-   Render Books Library Grid
+   Render Books Library Grid & Studio Quick-Manage Books List
    -------------------------------------------------------------------------- */
+function isCustomBookCover(cover) {
+  return Boolean(cover && !cover.startsWith('assets/images/book-art-'));
+}
+
 function renderBooksGrid() {
   const grid = document.getElementById('booksGrid');
+
+  if (state.books.length === 0) {
+    grid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:52px 24px;background:var(--bg-surface);border-radius:var(--radius-lg);border:1px dashed var(--border-medium);">
+        <h3 class="font-serif" style="font-size:1.5rem;margin-bottom:8px;">${t('books.emptyTitle')}</h3>
+        <p style="color:var(--ink-secondary);max-width:460px;margin-inline:auto;margin-bottom:20px;">${t('books.emptyDesc')}</p>
+        ${
+          state.isAuthor
+            ? `<button type="button" class="btn btn--primary btn--sm" id="emptyBooksAddBtn">${t('books.addBookBtn')}</button>`
+            : ''
+        }
+      </div>`;
+    document.getElementById('emptyBooksAddBtn')?.addEventListener('click', () => {
+      resetBookForm();
+      openStudioModal('books');
+    });
+    renderStudioBooksList();
+    return;
+  }
+
   grid.innerHTML = state.books
     .map((book) => {
       const title = state.lang === 'en' ? book.titleEn || book.titleAr : book.titleAr;
       const desc = state.lang === 'en' ? book.descEn || book.descAr : book.descAr;
       const cover = book.cover || 'assets/images/book-art-1.jpg';
+      const customCover = isCustomBookCover(cover);
       return `
         <article class="book-card">
-          <div class="book-cover-stage">
+          <div class="book-cover-stage ${customCover ? 'has-custom-cover' : ''}">
             <img src="${cover}" alt="${escapeHtml(title)}" loading="lazy" />
             <div class="book-cover-overlay"></div>
             <div class="book-cover-spine"></div>
@@ -531,13 +560,137 @@ function renderBooksGrid() {
             </span>
             <h3>${escapeHtml(title)}</h3>
             <p>${escapeHtml(desc)}</p>
-            <button type="button" class="btn btn--outline btn--sm" data-book-id="${book.id}">
-              ${t('books.readMore')}
-            </button>
+            <div class="book-card-footer">
+              <button type="button" class="btn btn--outline btn--sm" data-book-id="${book.id}">
+                ${t('books.readMore')}
+              </button>
+              ${
+                state.isAuthor
+                  ? `<div class="book-author-actions">
+                      <button type="button" class="card-action-link" data-edit-book-id="${book.id}">
+                        ${ICONS.edit}
+                        <span>${t('books.editBtn')}</span>
+                      </button>
+                      <button type="button" class="card-action-link card-action-danger" data-delete-book-id="${book.id}">
+                        ${ICONS.trash}
+                        <span>${t('books.deleteBtn')}</span>
+                      </button>
+                    </div>`
+                  : ''
+              }
+            </div>
           </div>
         </article>`;
     })
     .join('');
+
+  renderStudioBooksList();
+}
+
+function renderStudioBooksList() {
+  const wrap = document.getElementById('studioBooksListWrap');
+  const listEl = document.getElementById('studioBooksList');
+  if (!wrap || !listEl) return;
+
+  if (state.books.length === 0) {
+    wrap.style.display = 'none';
+    return;
+  }
+
+  wrap.style.display = 'block';
+  listEl.innerHTML = state.books
+    .map((book) => {
+      const title = state.lang === 'en' ? book.titleEn || book.titleAr : book.titleAr;
+      const cover = book.cover || 'assets/images/book-art-1.jpg';
+      return `
+        <div class="studio-book-row">
+          <div class="studio-book-row-left">
+            <img src="${cover}" alt="" class="studio-book-mini-cover" />
+            <div style="min-width:0;">
+              <div class="studio-book-row-title">${escapeHtml(title)}</div>
+              <div class="studio-book-row-meta">${escapeHtml(book.year || '—')} • ${escapeHtml(book.pages || '—')} ${t('books.pagesLabel')}</div>
+            </div>
+          </div>
+          <div class="book-author-actions">
+            <button type="button" class="card-action-link" data-edit-book-id="${book.id}">
+              ${ICONS.edit}
+              <span>${t('books.editBtn')}</span>
+            </button>
+            <button type="button" class="card-action-link card-action-danger" data-delete-book-id="${book.id}">
+              ${ICONS.trash}
+              <span>${t('books.deleteBtn')}</span>
+            </button>
+          </div>
+        </div>`;
+    })
+    .join('');
+}
+
+function setBookCoverPreview(url) {
+  const img = document.getElementById('bookCoverPreviewImg');
+  const placeholder = document.getElementById('bookCoverPlaceholder');
+  const clearBtn = document.getElementById('bookCoverClearBtn');
+  if (!img || !placeholder || !clearBtn) return;
+
+  if (url) {
+    img.src = url;
+    img.style.display = 'block';
+    placeholder.style.display = 'none';
+    clearBtn.style.display = 'inline-flex';
+  } else {
+    img.src = '';
+    img.style.display = 'none';
+    placeholder.style.display = 'block';
+    clearBtn.style.display = 'none';
+  }
+}
+
+function resetBookForm() {
+  state.editingBookId = null;
+  state.pendingBookCoverFile = null;
+  state.bookCoverCleared = false;
+  document.getElementById('addBookForm')?.reset();
+  const coverInput = document.getElementById('bookCoverInput');
+  if (coverInput) coverInput.value = '';
+  setBookCoverPreview('');
+
+  const banner = document.getElementById('bookEditBanner');
+  if (banner) banner.style.display = 'none';
+
+  const submitBtn = document.getElementById('saveBookSubmitBtn');
+  if (submitBtn) {
+    submitBtn.innerHTML = `<span data-i18n="studio.addBookSave">${t('studio.addBookSave')}</span>`;
+  }
+}
+
+function startEditBook(bookId) {
+  const book = state.books.find((b) => b.id === bookId);
+  if (!book) return;
+
+  state.editingBookId = book.id;
+  state.pendingBookCoverFile = null;
+  state.bookCoverCleared = false;
+
+  document.getElementById('bookTitleArInput').value = book.titleAr || '';
+  document.getElementById('bookTitleEnInput').value = book.titleEn || '';
+  document.getElementById('bookYearInput').value = book.year || '';
+  document.getElementById('bookPagesInput').value = book.pages || '';
+  document.getElementById('bookDescInput').value = book.descAr || '';
+  document.getElementById('bookExcerptInput').value = book.excerptAr || '';
+
+  const coverInput = document.getElementById('bookCoverInput');
+  if (coverInput) coverInput.value = '';
+  setBookCoverPreview(isCustomBookCover(book.cover) ? book.cover : '');
+
+  const banner = document.getElementById('bookEditBanner');
+  document.getElementById('bookEditBannerTitle').textContent = ` ${book.titleAr}`;
+  banner.style.display = 'flex';
+
+  const submitBtn = document.getElementById('saveBookSubmitBtn');
+  submitBtn.innerHTML = `<span>${t('studio.editBookSave')}</span>`;
+
+  openStudioModal('books');
+  document.querySelector('#studioModal .modal-dialog')?.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* --------------------------------------------------------------------------
@@ -989,37 +1142,79 @@ function setupVoiceStudio() {
     }
   });
 
-  // Add Book Form
+  // Book Cover Image Picker & Clear
+  document.getElementById('bookCoverInput').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    state.pendingBookCoverFile = file;
+    state.bookCoverCleared = false;
+    setBookCoverPreview(URL.createObjectURL(file));
+  });
+
+  document.getElementById('bookCoverClearBtn').addEventListener('click', () => {
+    state.pendingBookCoverFile = null;
+    state.bookCoverCleared = true;
+    document.getElementById('bookCoverInput').value = '';
+    setBookCoverPreview('');
+  });
+
+  document.getElementById('cancelBookEditBtn').addEventListener('click', resetBookForm);
+
+  // Add or Edit Book Form (with Cloud Cover Upload)
   document.getElementById('addBookForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const titleAr = document.getElementById('bookTitleArInput').value.trim();
-    const titleEn = document.getElementById('bookTitleEnInput').value.trim() || titleAr;
-    const year = document.getElementById('bookYearInput').value.trim() || String(new Date().getFullYear());
-    const pages = document.getElementById('bookPagesInput').value.trim() || '200';
-    const descAr = document.getElementById('bookDescInput').value.trim();
-    const excerptAr = document.getElementById('bookExcerptInput').value.trim();
+    const submitBtn = document.getElementById('saveBookSubmitBtn');
+    const prevHtml = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.textContent = t('studio.savingBookText');
 
-    const artIndex = (state.books.length % 3) + 1;
-    const book = {
-      id: `book-${Date.now()}`,
-      titleAr,
-      titleEn,
-      year,
-      pages,
-      cover: `assets/images/book-art-${artIndex}.jpg`,
-      isSample: false,
-      descAr,
-      descEn: descAr,
-      excerptAr,
-      excerptEn: excerptAr
-    };
+    try {
+      const isEditing = Boolean(state.editingBookId);
+      const existing = isEditing ? state.books.find((b) => b.id === state.editingBookId) : null;
+      const bookId = existing?.id || `book-${Date.now()}`;
 
-    await SanctuaryStorage.saveBook(book);
-    await syncAuthorModeUI();
-    e.target.reset();
-    closeStudioModal();
-    showToast(t('studio.bookAddedToast'));
-    document.getElementById('books').scrollIntoView({ behavior: 'smooth' });
+      const titleAr = document.getElementById('bookTitleArInput').value.trim();
+      const titleEn = document.getElementById('bookTitleEnInput').value.trim() || titleAr;
+      const year = document.getElementById('bookYearInput').value.trim() || String(new Date().getFullYear());
+      const pages = document.getElementById('bookPagesInput').value.trim() || '200';
+      const descAr = document.getElementById('bookDescInput').value.trim();
+      const excerptAr = document.getElementById('bookExcerptInput').value.trim();
+
+      const artIndex = (state.books.length % 3) + 1;
+      let cover = existing?.cover || `assets/images/book-art-${artIndex}.jpg`;
+
+      if (state.pendingBookCoverFile) {
+        cover = await SanctuaryStorage.uploadBookCover(bookId, state.pendingBookCoverFile);
+      } else if (state.bookCoverCleared) {
+        cover = `assets/images/book-art-${artIndex}.jpg`;
+      }
+
+      const book = {
+        id: bookId,
+        titleAr,
+        titleEn,
+        year,
+        pages,
+        cover,
+        isSample: false,
+        descAr,
+        descEn: existing && existing.descEn && existing.descAr === descAr ? existing.descEn : descAr,
+        excerptAr,
+        excerptEn: existing && existing.excerptEn && existing.excerptAr === excerptAr ? existing.excerptEn : excerptAr
+      };
+
+      await SanctuaryStorage.saveBook(book);
+      await syncAuthorModeUI();
+      resetBookForm();
+      closeStudioModal();
+      showToast(isEditing ? t('studio.bookUpdatedToast') : t('studio.bookAddedToast'));
+      document.getElementById('books').scrollIntoView({ behavior: 'smooth' });
+    } catch {
+      showToast(t('gate.errorNetwork'));
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = prevHtml;
+    }
   });
 
   // Change PIN Form
@@ -1114,17 +1309,24 @@ function bindEvents() {
   // Discreet Footer Author Gate + Author Bar Controls
   document.getElementById('authorGateFooterBtn').addEventListener('click', openPinGateModal);
   document.getElementById('authorBarRecordBtn').addEventListener('click', () => openStudioModal('record'));
-  document.getElementById('authorBarBooksBtn').addEventListener('click', () => openStudioModal('books'));
+  document.getElementById('authorBarBooksBtn').addEventListener('click', () => {
+    resetBookForm();
+    openStudioModal('books');
+  });
   document.getElementById('authorBarSettingsBtn').addEventListener('click', () => openStudioModal('backup'));
   document.getElementById('authorBarLockBtn').addEventListener('click', async () => {
     AuthorAuth.logout();
+    resetBookForm();
     closeStudioModal();
     await syncAuthorModeUI();
     showToast(t('footer.lockedToast'));
   });
 
   document.getElementById('sanctuaryRecordBtn').addEventListener('click', () => openStudioModal('record'));
-  document.getElementById('addBookOpenBtn').addEventListener('click', () => openStudioModal('books'));
+  document.getElementById('addBookOpenBtn').addEventListener('click', () => {
+    resetBookForm();
+    openStudioModal('books');
+  });
   document.getElementById('closeStudioBtn').addEventListener('click', closeStudioModal);
   document.getElementById('studioModal').addEventListener('click', (e) => {
     if (e.target.id === 'studioModal') closeStudioModal();
@@ -1218,6 +1420,28 @@ function bindEvents() {
       if (state.player.track?.id === id) audioPlayer.stop();
       await SanctuaryStorage.deleteVoice(entry);
       await syncAuthorModeUI();
+      return;
+    }
+
+    const editBookBtn = e.target.closest('[data-edit-book-id]');
+    if (editBookBtn && state.isAuthor) {
+      startEditBook(editBookBtn.getAttribute('data-edit-book-id'));
+      return;
+    }
+
+    const delBookBtn = e.target.closest('[data-delete-book-id]');
+    if (delBookBtn && state.isAuthor) {
+      const id = delBookBtn.getAttribute('data-delete-book-id');
+      const book = state.books.find((b) => b.id === id);
+      if (!book || !confirm(t('books.confirmDelete'))) return;
+      try {
+        await SanctuaryStorage.deleteBook(book);
+        if (state.editingBookId === id) resetBookForm();
+        await syncAuthorModeUI();
+        showToast(t('studio.bookDeletedToast'));
+      } catch {
+        showToast(t('gate.errorNetwork'));
+      }
       return;
     }
 

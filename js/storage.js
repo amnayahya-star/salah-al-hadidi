@@ -315,21 +315,42 @@ export const SanctuaryStorage = {
 
   async getBooks() {
     if (isCloudConfigured()) {
-      const res = await fetch(
-        `${SITE_CONFIG.supabaseUrl}/rest/v1/books?select=*&order=year.desc`,
-        { headers: supabaseHeaders() }
-      );
-      if (!res.ok) return SEED_BOOKS;
-      const rows = await res.json();
-      return rows.length > 0 ? rows.map(mapBookFromCloud) : SEED_BOOKS;
+      try {
+        const res = await fetch(
+          `${SITE_CONFIG.supabaseUrl}/rest/v1/books?select=*&order=year.desc`,
+          { headers: supabaseHeaders() }
+        );
+        if (!res.ok) return SEED_BOOKS;
+        const rows = await res.json();
+        if (rows.length > 0) return rows.map(mapBookFromCloud);
+
+        const initialized = await getCloudMeta('books_initialized');
+        return initialized === 'true' ? [] : SEED_BOOKS;
+      } catch {
+        return SEED_BOOKS;
+      }
     }
 
     const list = await idbGetAll(STORE_BOOKS);
     return list.sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
   },
 
+  async uploadBookCover(bookId, file) {
+    if (!file) return '';
+    if (isCloudConfigured()) {
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+      return uploadToSupabaseBucket(
+        SITE_CONFIG.mediaBucket,
+        `book-covers/${bookId}-${Date.now()}.${ext}`,
+        file
+      );
+    }
+    return blobToDataUrl(file);
+  },
+
   async saveBook(book) {
     if (isCloudConfigured()) {
+      await ensureCloudBooksInitialized(book.id);
       const res = await fetch(`${SITE_CONFIG.supabaseUrl}/rest/v1/books`, {
         method: 'POST',
         headers: supabaseHeaders({
@@ -342,6 +363,34 @@ export const SanctuaryStorage = {
       return book;
     }
     return idbPut(STORE_BOOKS, book);
+  },
+
+  async deleteBook(book) {
+    const id = typeof book === 'string' ? book : book.id;
+    if (isCloudConfigured()) {
+      await ensureCloudBooksInitialized(id);
+
+      // Delete custom cover from Supabase Storage if applicable
+      const coverUrl = typeof book === 'object' ? book.cover || '' : '';
+      const marker = `/storage/v1/object/public/${SITE_CONFIG.mediaBucket}/`;
+      if (coverUrl.includes(marker)) {
+        const storagePath = coverUrl.split(marker)[1];
+        if (storagePath) {
+          await fetch(
+            `${SITE_CONFIG.supabaseUrl}/storage/v1/object/${SITE_CONFIG.mediaBucket}/${storagePath}`,
+            { method: 'DELETE', headers: supabaseHeaders() }
+          ).catch(() => {});
+        }
+      }
+
+      const res = await fetch(
+        `${SITE_CONFIG.supabaseUrl}/rest/v1/books?id=eq.${encodeURIComponent(id)}`,
+        { method: 'DELETE', headers: supabaseHeaders() }
+      );
+      if (!res.ok) throw new Error('Failed to delete book');
+      return;
+    }
+    return idbDelete(STORE_BOOKS, id);
   },
 
   async getPortrait() {
@@ -421,6 +470,57 @@ export const SanctuaryStorage = {
     );
   }
 };
+
+async function getCloudMeta(key) {
+  try {
+    const res = await fetch(
+      `${SITE_CONFIG.supabaseUrl}/rest/v1/site_meta?key=eq.${encodeURIComponent(key)}&select=value`,
+      { headers: supabaseHeaders() }
+    );
+    if (!res.ok) return null;
+    const rows = await res.json();
+    return rows?.[0]?.value || null;
+  } catch {
+    return null;
+  }
+}
+
+async function setCloudMeta(key, value) {
+  await fetch(`${SITE_CONFIG.supabaseUrl}/rest/v1/site_meta`, {
+    method: 'POST',
+    headers: supabaseHeaders({
+      'Content-Type': 'application/json',
+      Prefer: 'resolution=merge-duplicates'
+    }),
+    body: JSON.stringify({ key, value })
+  });
+}
+
+async function ensureCloudBooksInitialized(excludeId = null) {
+  const initialized = await getCloudMeta('books_initialized');
+  if (initialized === 'true') return;
+
+  const existingRes = await fetch(
+    `${SITE_CONFIG.supabaseUrl}/rest/v1/books?select=id`,
+    { headers: supabaseHeaders() }
+  );
+  const existing = existingRes.ok ? await existingRes.json() : [];
+
+  if (existing.length === 0) {
+    const toSeed = SEED_BOOKS.filter((b) => b.id !== excludeId).map(mapBookToCloud);
+    if (toSeed.length > 0) {
+      await fetch(`${SITE_CONFIG.supabaseUrl}/rest/v1/books`, {
+        method: 'POST',
+        headers: supabaseHeaders({
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates'
+        }),
+        body: JSON.stringify(toSeed)
+      });
+    }
+  }
+  await setCloudMeta('books_initialized', 'true');
+}
 
 function blobToDataUrl(blob) {
   return new Promise((resolve, reject) => {

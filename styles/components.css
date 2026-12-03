@@ -1398,3 +1398,135 @@ body.is-author-mode .author-bar {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Book Cover Uploader, Card Author Actions & Studio Books List
+   -------------------------------------------------------------------------- */
+.book-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.book-author-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.book-cover-stage.has-custom-cover .book-cover-overlay,
+.book-cover-stage.has-custom-cover .book-cover-typography {
+  display: none;
+}
+
+.edit-mode-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--sky-mist);
+  border: 1px solid var(--border-sky);
+  margin-bottom: 18px;
+  font-size: 0.9rem;
+  color: var(--sky-abyss);
+}
+
+.book-cover-uploader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-sky);
+}
+
+.book-cover-thumb {
+  width: 64px;
+  height: 92px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--sky-mist);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  place-items: center;
+  color: var(--sky-deep);
+}
+
+.book-cover-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-cover-uploader-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.studio-books-list-wrap {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.studio-books-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.studio-book-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.studio-book-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.studio-book-mini-cover {
+  width: 34px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+}
+
+.studio-book-row-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.studio-book-row-meta {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 520px) {
+  .book-cover-uploader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
