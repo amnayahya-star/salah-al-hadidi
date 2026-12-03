@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Design Tokens — Sayed Salah Al-Hadidi | السيد صلاح الحديدي
+   Concept: "Beneath a Clear Sky" — Warm Literary Editorial & Clear Blue Sky
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces (Warm Parchment & Sunlit Clouds) */
+  --bg-paper: #FAF7F0;
+  --bg-paper-alt: #F3EDE1;
+  --bg-surface: #FFFFFF;
+  --bg-glass: rgba(250, 247, 240, 0.82);
+  --bg-glass-strong: rgba(255, 255, 255, 0.92);
+
+  /* The Sky Palette (Clear Blue Sky & White Clouds) */
+  --sky-abyss: #1B4268;
+  --sky-deep: #2B6294;
+  --sky-cerulean: #4C8CC2;
+  --sky-soft: #8EC0E6;
+  --sky-pale: #D9EBFA;
+  --sky-mist: #EDF5FC;
+
+  /* Ink & Literary Accents */
+  --ink-primary: #172330;
+  --ink-secondary: #435466;
+  --ink-muted: #6F7F90;
+  --ink-faint: rgba(23, 35, 48, 0.45);
+
+  --gold-accent: #B38348;
+  --gold-deep: #8C622F;
+  --gold-soft: #E9D9BE;
+  --gold-mist: rgba(179, 131, 72, 0.11);
+
+  --record-warm: #C4533C;
+  --record-glow: rgba(196, 83, 60, 0.25);
+
+  /* Category Signature Tints */
+  --cat-reflections: #2B6294;
+  --cat-stories: #9A6B37;
+  --cat-memories: #5B6E82;
+  --cat-munajat: #3B7097;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(23, 35, 48, 0.08);
+  --border-medium: rgba(23, 35, 48, 0.15);
+  --border-sky: rgba(76, 140, 194, 0.24);
+  --border-gold: rgba(179, 131, 72, 0.30);
+
+  /* Shadows — Soft Atmospheric Depth */
+  --shadow-xs: 0 2px 8px rgba(23, 35, 48, 0.04);
+  --shadow-sm: 0 8px 24px rgba(23, 35, 48, 0.06);
+  --shadow-md: 0 18px 46px rgba(23, 35, 48, 0.09);
+  --shadow-lg: 0 28px 72px rgba(23, 35, 48, 0.14);
+  --shadow-sky: 0 16px 40px rgba(43, 98, 148, 0.18);
+
+  /* Typography */
+  --font-serif-ar: 'Amiri', 'Scheherazade New', Georgia, serif;
+  --font-sans-ar: 'IBM Plex Sans Arabic', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif-en: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --font-serif: var(--font-serif-ar);
+  --font-sans: var(--font-sans-ar);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 200ms;
+  --dur-med: 420ms;
+  --dur-slow: 750ms;
+
+  /* Spacing & Layout */
+  --container-max: 1220px;
+  --nav-height: 76px;
+  --player-height: 82px;
+}
+
+html[lang="en"] {
+  --font-serif: var(--font-serif-en);
+  --font-sans: var(--font-sans-en);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  line-height: 1.75;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body.has-active-player {
+  padding-bottom: calc(var(--player-height) + 18px);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Subtle warm cotton paper texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sky-cerulean);
+  outline-offset: 3px;
+}
+
+/* Typography Helpers */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sky-deep);
+}
+
+html[lang="ar"] .eyebrow {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 0.9rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold-accent), var(--sky-cerulean));
+  border-radius: 2px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink-primary);
+  margin-top: 12px;
+}
+
+html[lang="en"] .section-title {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.section-lead {
+  font-size: 1.08rem;
+  color: var(--ink-secondary);
+  max-width: 640px;
+  margin-top: 14px;
+  line-height: 1.85;
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s var(--ease-editorial), transform 0.85s var(--ease-editorial);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "salah-al-hadidi-sanctuary",
+  "version": "1.0.0",
+  "description": "Bilingual Literary & Voice Sanctuary for Sayed Salah Al-Hadidi — Author, Philosopher & Storyteller",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

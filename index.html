@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السيد صلاح الحديدي — كاتب وفيلسوف وراوٍ</title>
+  <meta name="description" content="الموقع الرسمي والديوان الصوتي للسيد صلاح الحديدي — مؤلف وكاتب وفيلسوف وراوٍ. خواطر، قصص ومواقف، ذكريات أشخاص، ومناجاة مسجّلة بصوته تحت سماءٍ صافية." />
+
+  <!-- Editorial Arabic & English Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       Header Navigation (Serene Public Visitor View)
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark" aria-label="السيد صلاح الحديدي">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brandName">السيد صلاح الحديدي</span>
+          <span class="brand-sub" data-i18n="brandSub">كاتب • فيلسوف • راوٍ</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#sanctuary" class="nav-link" data-i18n="nav.voice">المجلس الصوتي</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="nav.about">الرؤية والسيرة</a></li>
+          <li><a href="#books" class="nav-link" data-i18n="nav.books">المؤلفات والكتب</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="nav.contact">تواصل ودعوات</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-toggle" id="langToggleBtn" aria-label="Switch Language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span data-i18n="nav.langSwitch">English</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Author Bar (Appears ONLY after PIN Unlock) -->
+  <div class="author-bar" id="authorBar" role="region" aria-label="Author Controls">
+    <span class="author-bar-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+      </svg>
+      <span data-i18n="footer.authorBarActive">وضع السيد صلاح مُفعّل</span>
+    </span>
+    <button type="button" class="author-bar-btn author-bar-btn--record" id="authorBarRecordBtn">
+      <span data-i18n="footer.authorBarRecord">تسجيل جديد</span>
+    </button>
+    <button type="button" class="author-bar-btn" id="authorBarBooksBtn">
+      <span data-i18n="footer.authorBarBooks">الكتب</span>
+    </button>
+    <button type="button" class="author-bar-btn" id="authorBarSettingsBtn">
+      <span data-i18n="footer.authorBarSettings">الأمان والسحابة</span>
+    </button>
+    <button type="button" class="author-bar-btn author-bar-btn--lock" id="authorBarLockBtn">
+      <span data-i18n="footer.authorBarLock">قفل الجلسة</span>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-nav-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <strong class="font-serif" style="font-size:1.35rem;" data-i18n="brandName">السيد صلاح الحديدي</strong>
+        <button type="button" class="icon-btn" id="closeMobileDrawerBtn" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="#sanctuary" class="mobile-nav-link" data-i18n="nav.voice">المجلس الصوتي</a></li>
+        <li><a href="#about" class="mobile-nav-link" data-i18n="nav.about">الرؤية والسيرة</a></li>
+        <li><a href="#books" class="mobile-nav-link" data-i18n="nav.books">المؤلفات والكتب</a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">تواصل ودعوات</a></li>
+      </ul>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;">
+        <button type="button" class="btn btn--primary author-only" id="mobileStudioBtn">
+          <span data-i18n="studio.tabRecord">تسجيل صوتي جديد</span>
+        </button>
+        <button type="button" class="btn btn--outline" id="mobileLangBtn">
+          <span data-i18n="nav.langSwitch">English</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Hero Section — Clear Blue Sky & Drifting White Clouds
+       ====================================================================== -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-sky-canvas" aria-hidden="true">
+        <img src="assets/images/sky-hero.jpg" alt="" class="hero-sky-img" />
+      </div>
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+      <div class="hero-clouds-drift" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+            <span data-i18n="hero.badge">تحت سماءٍ زرقاءَ صافية وغيومٍ عابرة</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero.name">السيد صلاح الحديدي</h1>
+          <p class="hero-roles" data-i18n="hero.roles">مؤلف، كاتب، فيلسوف، وراوي حكايات الإنسان</p>
+
+          <blockquote class="hero-quote" data-i18n="hero.quote">
+            «بعضُ المعاني أوسعُ من أن تُحبَس في حبرٍ على ورق؛ خُلِقت لتُقال بالصوتِ الدافئ، كما يمضي الغيمُ الأبيض في سماءٍ صافية… هادئاً، صادقاً، وعابراً إلى القلب.»
+          </blockquote>
+
+          <div class="hero-cta-row">
+            <a href="#sanctuary" class="btn btn--cloud">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+              </svg>
+              <span data-i18n="hero.ctaListen">استمع إلى المجلس الصوتي</span>
+            </a>
+
+            <a href="#books" class="btn btn--glass">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+              </svg>
+              <span data-i18n="hero.ctaBooks">تصفّح المؤلفات والكتب</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Floating Featured Voice Card -->
+        <aside class="hero-featured-voice" id="heroFeaturedCard" aria-label="Featured Voice Recording">
+          <!-- Populated dynamically from the newest public voice entry -->
+        </aside>
+      </div>
+
+      <a href="#sanctuary" class="hero-scroll-hint">
+        <span data-i18n="hero.scrollHint">اهبط بهدوء إلى العالم الفكري</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ======================================================================
+         Section 1: The Living Voice Sanctuary (Audio-First Core)
+         ====================================================================== -->
+    <section class="section" id="sanctuary">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow" data-i18n="sanctuary.eyebrow">المساحة الصوتية الخاصة</span>
+            <h2 class="section-title" data-i18n="sanctuary.title">ديوانُ الصوت… خواطر، حكايات، وذكريات</h2>
+            <p class="section-lead" data-i18n="sanctuary.lead">
+              كلّ ما هنا يُسمَع ولا يُقرأ؛ تسجيلاتٌ صوتية عفوية يضيفها السيد صلاح الحديدي بصوته مباشرةً متى ما خطر بالبال معنى أو عبرت ذكرى.
+            </p>
+          </div>
+
+          <button type="button" class="btn btn--primary author-only" id="sanctuaryRecordBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+            <span data-i18n="sanctuary.recordCta">إضافة تسجيل صوتي جديد</span>
+          </button>
+        </div>
+
+        <div class="sanctuary-controls reveal">
+          <div class="category-tabs" id="categoryTabs" role="tablist">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="sanctuary-tools">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input type="search" id="voiceSearchInput" placeholder="ابحث في العناوين أو أسماء الأشخاص…" />
+            </div>
+          </div>
+        </div>
+
+        <div class="voice-grid" id="voiceGrid">
+          <!-- Voice cards rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Sky Contemplation Interlude
+         ====================================================================== -->
+    <section class="section" style="padding-block: 24px 64px;">
+      <div class="container">
+        <div class="sky-interlude reveal">
+          <img src="assets/images/sky-sanctuary.jpg" alt="" class="sky-interlude-bg" />
+          <p class="sky-interlude-quote" data-i18n="interlude.quote">
+            «حين تضيق الكلمات على الورق، ارفع رأسك إلى سماءٍ زرقاءَ صافية… هناك تجد الغيومُ البيضاء طريقها بلا ضجيج، وكذلك الحكمة.»
+          </p>
+          <p class="sky-interlude-author" data-i18n="interlude.author">— السيد صلاح الحديدي</p>
+          <button type="button" class="btn btn--cloud" id="openSkyCinemaHeroBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+            <span data-i18n="interlude.cta">افتح وضع سماء الاستماع</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Section 2: Biography & Philosophy
+         ====================================================================== -->
+    <section class="section section--paper-alt" id="about">
+      <div class="container bio-grid">
+        <div class="bio-visual-frame reveal">
+          <div class="bio-visual-inner">
+            <img src="assets/images/philosopher-study.jpg" alt="مكتب السيد صلاح الحديدي المطل على السماء الزرقاء" id="authorPortraitImg" />
+            <div class="bio-visual-caption" data-i18n="about.caption">
+              «في السماء الزرقاء الصافية متّسعٌ لكلّ سؤالٍ لم يجد بعدُ كلماته.»
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow" data-i18n="about.eyebrow">الروح والفلسفة</span>
+          <h2 class="section-title" data-i18n="about.title">حيث يلتقي صفاءُ السماء بدفء الحكاية الإنسانية</h2>
+          <p class="section-lead" data-i18n="about.lead"></p>
+          <p style="margin-top:20px;color:var(--ink-secondary);line-height:1.9;" data-i18n="about.p1"></p>
+          <p style="margin-top:14px;color:var(--ink-secondary);line-height:1.9;" data-i18n="about.p2"></p>
+
+          <div class="bio-pillars" id="bioPillars">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Section 3: Published Books & Literary Works
+         ====================================================================== -->
+    <section class="section section--sky-wash" id="books">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow" data-i18n="books.eyebrow">المكتبة والمؤلفات</span>
+            <h2 class="section-title" data-i18n="books.title">الكتب والأعمال المنشورة</h2>
+            <p class="section-lead" data-i18n="books.lead"></p>
+          </div>
+
+          <button type="button" class="btn btn--outline author-only" id="addBookOpenBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><line x1="12" y1="8" x2="12" y2="14"/><line x1="9" y1="11" x2="15" y2="11"/>
+            </svg>
+            <span data-i18n="books.addBookBtn">إضافة كتاب جديد</span>
+          </button>
+        </div>
+
+        <div class="books-grid" id="booksGrid">
+          <!-- Books rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Section 4: Correspondence & Lectures
+         ====================================================================== -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="eyebrow" data-i18n="contact.eyebrow">مجلس التواصل والندوات</span>
+          <h2 class="section-title" data-i18n="contact.title">رسالة إلى الكاتب أو دعوة لندوة فكرية</h2>
+          <p class="section-lead" data-i18n="contact.lead"></p>
+
+          <div style="margin-top:30px;padding:24px;border-radius:var(--radius-lg);background:var(--sky-mist);border:1px solid var(--border-sky);">
+            <h3 class="font-serif" style="font-size:1.45rem;margin-bottom:8px;" data-i18n="contact.infoTitle"></h3>
+            <p style="font-size:0.94rem;color:var(--ink-secondary);margin-bottom:18px;" data-i18n="contact.infoDesc"></p>
+            <ul id="contactHighlights" style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:0.92rem;color:var(--ink-primary);">
+              <!-- Rendered by JS -->
+            </ul>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <form id="contactForm" class="form-grid">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="contactName" data-i18n="contact.formName">الاسم الكريم</label>
+                <input type="text" id="contactName" class="form-input" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="contactEmail" data-i18n="contact.formEmail">البريد الإلكتروني</label>
+                <input type="email" id="contactEmail" class="form-input" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="contactTopic" data-i18n="contact.formTopic">موضوع الرسالة</label>
+              <select id="contactTopic" class="form-select"></select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="contactMessage" data-i18n="contact.formMessage">الرسالة</label>
+              <textarea id="contactMessage" class="form-textarea" rows="5" required></textarea>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn--primary" style="width:100%;">
+                <span data-i18n="contact.submitBtn">إرسال الرسالة</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer (Contains the ONLY Discreet "Author Gate" Entry for Visitors)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3 data-i18n="brandName">السيد صلاح الحديدي</h3>
+          <p data-i18n="footer.bio"></p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4 data-i18n="footer.colNav">التنقل</h4>
+            <ul>
+              <li><a href="#sanctuary" data-i18n="nav.voice">المجلس الصوتي</a></li>
+              <li><a href="#about" data-i18n="nav.about">الرؤية والسيرة</a></li>
+              <li><a href="#books" data-i18n="nav.books">المؤلفات والكتب</a></li>
+              <li><a href="#contact" data-i18n="nav.contact">تواصل ودعوات</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="footer.colSanctuary">الأقسام الصوتية</h4>
+            <ul>
+              <li><button type="button" class="footer-cat-jump" data-cat="reflections" data-i18n="sanctuary.cats.reflections">خواطر</button></li>
+              <li><button type="button" class="footer-cat-jump" data-cat="stories" data-i18n="sanctuary.cats.stories">قصص ومواقف</button></li>
+              <li><button type="button" class="footer-cat-jump" data-cat="memories" data-i18n="sanctuary.cats.memories">ذكريات أشخاص</button></li>
+              <li><button type="button" class="footer-cat-jump" data-cat="munajat" data-i18n="sanctuary.cats.munajat">مناجاة</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.copyright">© السيد صلاح الحديدي — جميع الحقوق محفوظة.</span>
+
+        <button type="button" class="footer-gate-btn" id="authorGateFooterBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span data-i18n="footer.authorGateBtn">بوابة الكاتب</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Persistent Sticky Audio Player
+       ====================================================================== -->
+  <aside class="sticky-player" id="stickyPlayer" aria-label="Audio Player">
+    <div class="sticky-track-info">
+      <div class="sticky-track-disc" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+        </svg>
+      </div>
+      <div class="sticky-track-text">
+        <div class="sticky-track-title" id="stickyTitle">—</div>
+        <div class="sticky-track-sub" id="stickySub">—</div>
+      </div>
+    </div>
+
+    <div class="sticky-controls-center">
+      <div class="sticky-transport">
+        <button type="button" class="icon-btn" id="stickyBack15" title="-15s" aria-label="-15 seconds">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+        </button>
+        <button type="button" class="sticky-play-btn" id="stickyPlayToggle" aria-label="Play or Pause"></button>
+        <button type="button" class="icon-btn" id="stickyFwd15" title="+15s" aria-label="+15 seconds">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+          </svg>
+        </button>
+      </div>
+      <div class="sticky-progress-row">
+        <span id="stickyTimeCur">0:00</span>
+        <input type="range" id="stickySeekRange" class="range-slider" min="0" max="100" value="0" aria-label="Audio progress" />
+        <span id="stickyTimeDur">0:00</span>
+      </div>
+    </div>
+
+    <div class="sticky-right-actions">
+      <button type="button" class="speed-pill" id="stickySpeedBtn" title="Playback speed">1x</button>
+      <button type="button" class="icon-btn" id="stickyShareBtn" aria-label="Share link" title="Share">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+      </button>
+      <button type="button" class="btn btn--outline btn--sm" id="stickySkyModeBtn">
+        <span data-i18n="player.skyMode">وضع السماء</span>
+      </button>
+      <button type="button" class="icon-btn" id="stickyCloseBtn" aria-label="Close Player">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       Full-Screen "Sky Listening Mode" (سماء الاستماع والتأمّل)
+       ====================================================================== -->
+  <div class="sky-cinema-modal" id="skyCinemaModal" aria-hidden="true">
+    <img src="assets/images/sky-sanctuary.jpg" alt="" class="sky-cinema-bg" />
+
+    <div class="sky-cinema-top">
+      <div class="hero-badge" style="margin-bottom:0;">
+        <span data-i18n="player.cinemaEyebrow">سماء الاستماع والتأمّل</span>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button type="button" class="btn btn--glass btn--sm" id="cinemaShareBtn">
+          <span data-i18n="sanctuary.shareBtn">مشاركة الرابط</span>
+        </button>
+        <button type="button" class="btn btn--glass btn--sm" id="closeSkyCinemaBtn">
+          <span data-i18n="player.cinemaExit">العودة إلى الموقع</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sky-cinema-center">
+      <button type="button" class="sky-pulse-orb" id="cinemaPlayOrb" aria-label="Play or Pause"></button>
+      <span class="featured-pill" id="cinemaCatBadge" style="background:rgba(255,255,255,0.2);color:#FFFFFF;">—</span>
+      <h2 class="sky-cinema-title" id="cinemaTitle">—</h2>
+      <p class="sky-cinema-note" id="cinemaNote">—</p>
+      <p style="font-size:0.84rem;color:rgba(255,244,224,0.85);" id="cinemaNotice"></p>
+    </div>
+
+    <div class="sky-cinema-bottom">
+      <div class="sticky-progress-row" style="color:rgba(255,255,255,0.9);">
+        <span id="cinemaTimeCur">0:00</span>
+        <input type="range" id="cinemaSeekRange" class="range-slider" min="0" max="100" value="0" style="background:rgba(255,255,255,0.3);" />
+        <span id="cinemaTimeDur">0:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Author Numeric PIN Gate Modal (4–6 Digits, Phone-Friendly)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="pinGateModal" aria-hidden="true">
+    <div class="modal-dialog pin-dialog" role="dialog" aria-modal="true" aria-labelledby="pinGateTitle">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:-12px;">
+        <button type="button" class="icon-btn" id="closePinGateBtn" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="pin-emblem" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+
+      <h2 class="modal-title" id="pinGateTitle" style="font-size:1.65rem;" data-i18n="gate.title">بوابة السيد صلاح الحديدي</h2>
+      <p class="modal-subtitle" data-i18n="gate.subtitle"></p>
+
+      <div class="pin-dots" id="pinDots" aria-live="polite">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div class="pin-error-msg" id="pinErrorMsg"></div>
+
+      <div class="pin-keypad" id="pinKeypad">
+        <button type="button" class="pin-key" data-digit="1">1</button>
+        <button type="button" class="pin-key" data-digit="2">2</button>
+        <button type="button" class="pin-key" data-digit="3">3</button>
+        <button type="button" class="pin-key" data-digit="4">4</button>
+        <button type="button" class="pin-key" data-digit="5">5</button>
+        <button type="button" class="pin-key" data-digit="6">6</button>
+        <button type="button" class="pin-key" data-digit="7">7</button>
+        <button type="button" class="pin-key" data-digit="8">8</button>
+        <button type="button" class="pin-key" data-digit="9">9</button>
+        <button type="button" class="pin-key pin-key--util" id="pinClearBtn" data-i18n="gate.clear">مسح</button>
+        <button type="button" class="pin-key" data-digit="0">0</button>
+        <button type="button" class="pin-key pin-key--util" id="pinBackspaceBtn" aria-label="Backspace">⌫</button>
+      </div>
+
+      <label class="pin-remember-row">
+        <input type="checkbox" id="pinRememberCheck" checked />
+        <span data-i18n="gate.remember">تذكّر هذا الجهاز (دخول تلقائي لاحقاً)</span>
+      </label>
+
+      <button type="button" class="btn btn--primary" id="pinSubmitBtn" style="width:100%;">
+        <span data-i18n="gate.unlockBtn">دخول استوديو الكاتب</span>
+      </button>
+
+      <div class="pin-hint-box" id="pinLocalHint" data-i18n="gate.localHint"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Author's Voice Recording Studio Modal (Protected by Author PIN)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="studioModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="studioModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="studioModalTitle" data-i18n="studio.title">استوديو السيد صلاح الحديدي</h2>
+          <p class="modal-subtitle" data-i18n="studio.subtitle"></p>
+        </div>
+        <button type="button" class="icon-btn" id="closeStudioBtn" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="studio-tabs">
+        <button type="button" class="studio-tab is-active" data-studio-tab="record" data-i18n="studio.tabRecord">تسجيل صوتي جديد</button>
+        <button type="button" class="studio-tab" data-studio-tab="books" data-i18n="studio.tabBooks">إدارة الكتب</button>
+        <button type="button" class="studio-tab" data-studio-tab="backup" data-i18n="studio.tabBackup">الأمان والسحابة والنسخ</button>
+      </div>
+
+      <!-- TAB 1: Voice Recording & Audio File Upload -->
+      <div id="studioPaneRecord">
+        <div class="recorder-stage">
+          <button type="button" class="record-big-btn" id="recMainBtn" aria-label="Record Voice">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+          </button>
+
+          <div class="recorder-timer" id="recTimer">0:00</div>
+          <p style="font-size:0.92rem;color:var(--ink-secondary);" id="recStatusText" data-i18n="studio.readyToRecord"></p>
+
+          <canvas id="liveWaveCanvas" class="live-wave-canvas" width="560" height="68"></canvas>
+
+          <div id="recActiveControls" style="display:none;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" class="btn btn--outline btn--sm" id="recPauseBtn" data-i18n="studio.btnPause">إيقاف مؤقت</button>
+            <button type="button" class="btn btn--record btn--sm" id="recStopBtn" data-i18n="studio.btnStop">إنهاء التسجيل</button>
+          </div>
+
+          <div id="recPreviewBox" style="display:none;width:100%;flex-direction:column;gap:10px;align-items:center;">
+            <audio id="recPreviewAudio" controls style="width:100%;border-radius:12px;"></audio>
+            <button type="button" class="btn btn--outline btn--sm" id="recRetryBtn" data-i18n="studio.btnRetry">إعادة التسجيل</button>
+          </div>
+
+          <label class="upload-dropzone" for="audioFileInput">
+            <input type="file" id="audioFileInput" accept="audio/*" hidden />
+            <div style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:6px;" data-i18n="studio.orUpload"></div>
+            <span class="btn btn--outline btn--sm" data-i18n="studio.chooseFile">اختيار ملف صوتي</span>
+            <div id="uploadedFileName" style="font-size:0.82rem;color:var(--sky-deep);font-weight:600;margin-top:8px;"></div>
+          </label>
+        </div>
+
+        <form id="publishVoiceForm" class="form-grid">
+          <div class="form-field">
+            <span class="form-label" data-i18n="studio.catLabel">اختر القسم (بلمسة واحدة)</span>
+            <div class="cat-picker-pills" id="studioCatPicker">
+              <button type="button" class="cat-pick-btn is-selected" data-pick-cat="reflections">
+                <span data-i18n="sanctuary.cats.reflections">خواطر</span>
+              </button>
+              <button type="button" class="cat-pick-btn" data-pick-cat="stories">
+                <span data-i18n="sanctuary.cats.stories">قصص ومواقف</span>
+              </button>
+              <button type="button" class="cat-pick-btn" data-pick-cat="memories">
+                <span data-i18n="sanctuary.cats.memories">ذكريات أشخاص</span>
+              </button>
+              <button type="button" class="cat-pick-btn" data-pick-cat="munajat">
+                <span data-i18n="sanctuary.cats.munajat">مناجاة</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Public vs Private Toggle -->
+          <div class="form-field">
+            <span class="form-label" data-i18n="studio.visibilityLabel">خصوصية التسجيل</span>
+            <div class="visibility-toggle-group" id="studioVisPicker">
+              <button type="button" class="vis-option-btn is-selected" data-vis="public">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+                <span>
+                  <span class="vis-option-title" data-i18n="studio.visPublicTitle">منشور للزوار</span>
+                  <span class="vis-option-sub" data-i18n="studio.visPublicSub">يظهر للجميع ويمكن مشاركته</span>
+                </span>
+              </button>
+              <button type="button" class="vis-option-btn" data-vis="private">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <span>
+                  <span class="vis-option-title" data-i18n="studio.visPrivateTitle">خاص بالكاتب فقط</span>
+                  <span class="vis-option-sub" data-i18n="studio.visPrivateSub">لا يراه أي زائر — لك وحدك</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="voiceTitleInput" data-i18n="studio.titleLabel"></label>
+            <input type="text" id="voiceTitleInput" class="form-input" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label class="form-label" for="voicePersonInput" data-i18n="studio.personLabel"></label>
+              <input type="text" id="voicePersonInput" class="form-input" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="voiceMoodSelect" data-i18n="studio.skyMoodLabel"></label>
+              <select id="voiceMoodSelect" class="form-select"></select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary" id="publishVoiceBtn" style="width:100%;margin-top:6px;">
+            <span data-i18n="studio.publishBtn">حفظ ونشر في المجلس الصوتي</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- TAB 2: Manage Books -->
+      <div id="studioPaneBooks" style="display:none;">
+        <form id="addBookForm" class="form-grid">
+          <div class="form-row-2">
+            <div class="form-field">
+              <label class="form-label" for="bookTitleArInput" data-i18n="studio.bookTitleAr"></label>
+              <input type="text" id="bookTitleArInput" class="form-input" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="bookTitleEnInput" data-i18n="studio.bookTitleEn"></label>
+              <input type="text" id="bookTitleEnInput" class="form-input" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label class="form-label" for="bookYearInput" data-i18n="studio.bookYear"></label>
+              <input type="text" id="bookYearInput" class="form-input" placeholder="2026" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="bookPagesInput" data-i18n="studio.bookPages"></label>
+              <input type="text" id="bookPagesInput" class="form-input" placeholder="220" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="bookDescInput" data-i18n="studio.bookDescAr"></label>
+            <textarea id="bookDescInput" class="form-textarea" rows="3" required></textarea>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="bookExcerptInput" data-i18n="studio.bookExcerptAr"></label>
+            <textarea id="bookExcerptInput" class="form-textarea" rows="2"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary" style="width:100%;">
+            <span data-i18n="studio.addBookSave">إضافة الكتاب إلى المكتبة</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- TAB 3: Security (PIN), Cloud Status, Backup & Portrait -->
+      <div id="studioPaneBackup" style="display:none;">
+        <div class="form-grid" style="gap:18px;">
+          <!-- Cloud / Local Status + Backup -->
+          <div style="padding:20px;border-radius:var(--radius-md);background:var(--sky-mist);border:1px solid var(--border-sky);">
+            <div class="storage-status-pill" id="storageStatusPill"></div>
+            <h3 class="font-serif" style="font-size:1.35rem;margin-bottom:6px;" data-i18n="studio.backupTitle"></h3>
+            <p style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:16px;" data-i18n="studio.backupDesc"></p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn--primary btn--sm" id="exportBackupBtn" data-i18n="studio.exportBtn"></button>
+              <button type="button" class="btn btn--outline btn--sm" id="restoreSamplesBtn" data-i18n="studio.resetSamplesBtn"></button>
+            </div>
+          </div>
+
+          <!-- Change PIN Form -->
+          <form id="changePinForm" style="padding:20px;border-radius:var(--radius-md);background:var(--bg-surface);border:1px solid var(--border-subtle);" class="form-grid">
+            <h3 class="font-serif" style="font-size:1.3rem;" data-i18n="studio.pinChangeTitle">تغيير الرمز السري للكاتب (PIN)</h3>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="currentPinInput" data-i18n="studio.pinCurrentLabel"></label>
+                <input type="password" inputmode="numeric" maxlength="6" id="currentPinInput" class="form-input" required />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="newPinInput" data-i18n="studio.pinNewLabel"></label>
+                <input type="password" inputmode="numeric" maxlength="6" id="newPinInput" class="form-input" required />
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="btn btn--outline btn--sm" data-i18n="studio.pinSaveBtn">تحديث الرمز السري</button>
+            </div>
+          </form>
+
+          <!-- Portrait Upload -->
+          <div style="padding:20px;border-radius:var(--radius-md);background:var(--bg-surface);border:1px solid var(--border-subtle);">
+            <p class="form-label" style="margin-bottom:10px;" data-i18n="studio.portraitLabel"></p>
+            <label class="btn btn--outline btn--sm" for="portraitFileInput" style="cursor:pointer;">
+              <input type="file" id="portraitFileInput" accept="image/*" hidden />
+              <span data-i18n="studio.portraitBtn">اختيار صورة شخصية</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Book Details Reader Modal
+       ====================================================================== -->
+  <div class="modal-backdrop" id="bookModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" style="max-width:640px;">
+      <div class="modal-header">
+        <div>
+          <span class="voice-category-badge" id="bookModalBadge" style="margin-bottom:8px;"></span>
+          <h2 class="modal-title" id="bookModalTitle">—</h2>
+          <p class="modal-subtitle" id="bookModalMeta">—</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeBookModalBtn" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <p id="bookModalDesc" style="font-size:1.02rem;line-height:1.85;color:var(--ink-secondary);margin-bottom:22px;"></p>
+
+      <div style="padding:22px;border-radius:var(--radius-md);background:var(--sky-mist);border-inline-start:3px solid var(--sky-deep);margin-bottom:24px;">
+        <div style="font-size:0.8rem;font-weight:600;color:var(--sky-deep);margin-bottom:8px;" data-i18n="books.modalExcerptTitle"></div>
+        <blockquote id="bookModalExcerpt" class="font-serif" style="font-size:1.3rem;line-height:1.7;color:var(--ink-primary);"></blockquote>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="btn btn--outline" id="bookModalDoneBtn" data-i18n="books.modalClose">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Shelf -->
+  <div class="toast-shelf" id="toastShelf" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

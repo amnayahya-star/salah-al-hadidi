@@ -1,0 +1,573 @@
+/* ==========================================================================
+   Bilingual Dictionary & Literary Seed Data — Sayed Salah Al-Hadidi
+   ========================================================================== */
+
+export const TRANSLATIONS = {
+  ar: {
+    siteTitle: 'السيد صلاح الحديدي — كاتب وفيلسوف وراوٍ',
+    brandName: 'السيد صلاح الحديدي',
+    brandSub: 'كاتب • فيلسوف • راوٍ',
+    nav: {
+      voice: 'المجلس الصوتي',
+      about: 'الرؤية والسيرة',
+      books: 'المؤلفات والكتب',
+      contact: 'تواصل ودعوات',
+      studio: 'استوديو الصوت',
+      langSwitch: 'English'
+    },
+    hero: {
+      badge: 'تحت سماءٍ زرقاءَ صافية وغيومٍ عابرة',
+      name: 'السيد صلاح الحديدي',
+      roles: 'مؤلف، كاتب، فيلسوف، وراوي حكايات الإنسان',
+      quote: '«بعضُ المعاني أوسعُ من أن تُحبَس في حبرٍ على ورق؛ خُلِقت لتُقال بالصوتِ الدافئ، كما يمضي الغيمُ الأبيض في سماءٍ صافية… هادئاً، صادقاً، وعابراً إلى القلب.»',
+      ctaListen: 'استمع إلى المجلس الصوتي',
+      ctaBooks: 'تصفّح المؤلفات والكتب',
+      ctaRecord: 'سجّل خاطرةً بصوتك',
+      featuredPill: 'صوتٌ مختار من المجلس',
+      featuredSky: 'صفاء الظهيرة',
+      scrollHint: 'اهبط بهدوء إلى العالم الفكري'
+    },
+    about: {
+      eyebrow: 'الروح والفلسفة',
+      title: 'حيث يلتقي صفاءُ السماء بدفء الحكاية الإنسانية',
+      lead: 'مساحةٌ خاصة تجمع بين التأمّل الفلسفي، والأدب الوجداني، والرواية الشفوية؛ هنا لا يقتصر الفكر على الصفحات المطبوعة، بل يُسمَع بنبرة صاحبه وصدقه.',
+      p1: 'يؤمن السيد صلاح الحديدي أن الإنسان يقرأ العالم مرتين: مرةً بعينيه حين يتأمل اتساع السماء الزرقاء وبياض غيومها العابرة، ومرةً بقلبه حين يستمع إلى حكايات الناس ومواقفهم وذكرياتهم التي صنعت ملامح أرواحهم.',
+      p2: 'من هنا وُلدت هذه المساحة الرقمية؛ لتكون مكتبةً لكتبه ومؤلفاته، وفي الوقت ذاته «ديواناً صوتياً حياً» يودع فيه خواطره العفوية، والقصص والمواقف التي جمعته بالأشخاص، وذكريات الراحلين والحاضرين، ومناجاته الهادئة — مسجَّلةً بصوته مباشرةً دون عناء الكتابة.',
+      caption: '«في السماء الزرقاء الصافية متّسعٌ لكلّ سؤالٍ لم يجد بعدُ كلماته.»',
+      pillars: [
+        {
+          title: 'فلسفة التأمّل والصفاء',
+          desc: 'قراءة هادئة لمعنى الوجود، الزمن، والسكينة المستلهمة من اتساع السماء.'
+        },
+        {
+          title: 'الرواية بالصوت لا بالحبر',
+          desc: 'خواطر ومواقف وذكريات تُحكى بنبض الصوت الحيّ لتصل كما وُلدت لحظتها.'
+        },
+        {
+          title: 'ذاكرة الإنسان والمكان',
+          desc: 'توثيقٌ دافئ لمواقف إنسانية ووجوهٍ عزيزة وكتبٍ تحمل أثر العمر.'
+        }
+      ]
+    },
+    sanctuary: {
+      eyebrow: 'المساحة الصوتية الخاصة',
+      title: 'ديوانُ الصوت… خواطر، حكايات، وذكريات',
+      lead: 'كلّ ما هنا يُسمَع ولا يُقرأ؛ تسجيلاتٌ صوتية عفوية يضيفها السيد صلاح الحديدي بصوته مباشرةً متى ما خطر بالبال معنى أو عبرت ذكرى.',
+      recordCta: 'إضافة تسجيل صوتي جديد',
+      searchPlaceholder: 'ابحث في العناوين أو أسماء الأشخاص…',
+      cats: {
+        all: 'الكل',
+        reflections: 'خواطر',
+        stories: 'قصص ومواقف',
+        memories: 'ذكريات أشخاص',
+        munajat: 'مناجاة',
+        private: 'خاص بي فقط'
+      },
+      sampleTag: 'نموذج صوتي تجريبي',
+      recordedTag: 'تسجيلٌ حيّ بصوت الكاتب',
+      privateBadge: 'خاص بالكاتب فقط',
+      skyModeBtn: 'سماء الاستماع',
+      shareBtn: 'مشاركة الرابط',
+      shareCopiedToast: 'تمّ نسخ رابط هذا التسجيل! يمكنك مشاركته الآن عبر واتساب أو أي تطبيق.',
+      sharePrivateToast: 'هذا التسجيل خاص بك فقط — حوّله إلى «عام» أولاً لتتمكن من مشاركته.',
+      sharedHighlightToast: 'تمّ فتح التسجيل الصوتي المشارَك — اضغط تشغيل للاستماع.',
+      makePrivateBtn: 'اجعله خاصاً',
+      makePublicBtn: 'انشره للزوار',
+      privacyUpdatedPrivate: 'أصبح هذا التسجيل خاصاً بك فقط ولا يراه الزوار.',
+      privacyUpdatedPublic: 'أصبح هذا التسجيل منشوراً للزوار في المجلس.',
+      deleteBtn: 'حذف',
+      confirmDelete: 'هل تريد حذف هذا التسجيل من المجلس الصوتي؟',
+      emptyTitle: 'لا توجد تسجيلات في هذا القسم بعد',
+      emptyDesc: 'يمكنك الضغط على «إضافة تسجيل صوتي جديد» لتسجيل صوتك مباشرة أو رفع ملف صوتي.',
+      personPrefix: 'شخصية الذكرى:'
+    },
+    interlude: {
+      quote: '«حين تضيق الكلمات على الورق، ارفع رأسك إلى سماءٍ زرقاءَ صافية… هناك تجد الغيومُ البيضاء طريقها بلا ضجيج، وكذلك الحكمة.»',
+      author: '— السيد صلاح الحديدي',
+      cta: 'افتح وضع سماء الاستماع'
+    },
+    books: {
+      eyebrow: 'المكتبة والمؤلفات',
+      title: 'الكتب والأعمال المنشورة',
+      lead: 'رفٌّ أدبي يجمع مؤلفات السيد صلاح الحديدي في الفلسفة والأدب والتأمل الإنساني، مع إمكانية إضافة وتحديث عناوين كتبه الحقيقية بسهولة.',
+      addBookBtn: 'إضافة كتاب جديد',
+      readMore: 'تصفّح تفاصيل الكتاب',
+      pagesLabel: 'صفحة',
+      sampleBookTag: 'عنوان نموذجي قابل للتعديل',
+      customBookTag: 'من مؤلفات الكاتب',
+      modalExcerptTitle: 'مقتطفٌ من أجواء الكتاب',
+      modalClose: 'إغلاق'
+    },
+    contact: {
+      eyebrow: 'مجلس التواصل والندوات',
+      title: 'رسالة إلى الكاتب أو دعوة لندوة فكرية',
+      lead: 'تُرحّب المساحة بمراسلات القراء والمستمعين، وطلبات الندوات الثقافية، والحوارات الفلسفية، ورسائل التقدير.',
+      infoTitle: 'مساحةٌ مفتوحة للحوار الهادئ',
+      infoDesc: 'سواء كنت قارئاً لكتب السيد صلاح الحديدي، أو مستمعاً لخواطره الصوتية، أو منسّقاً لندوة أدبية — يسعدنا تلقّي رسالتك.',
+      highlights: [
+        'الندوات الفكرية والأمسيات الثقافية',
+        'دور النشر وحقوق الترجمة والاقتناء',
+        'انطباعات المستمعين حول التسجيلات الصوتية'
+      ],
+      formName: 'الاسم الكريم',
+      formNamePh: 'اكتب اسمك هنا…',
+      formEmail: 'البريد الإلكتروني',
+      formEmailPh: 'name@example.com',
+      formTopic: 'موضوع الرسالة',
+      topics: {
+        reflection: 'انطباع حول خاطرة صوتية أو كتاب',
+        invitation: 'دعوة لندوة أو لقاء فكري',
+        publishing: 'استفسار نشر أو ترجمة',
+        other: 'رسالة خاصة أخرى'
+      },
+      formMessage: 'الرسالة',
+      formMessagePh: 'اكتب ما في خاطرك بهدوء…',
+      submitBtn: 'إرسال الرسالة',
+      sentToast: 'وصلت رسالتك بودّ واحترام. شكراً لتواصلك مع مساحة السيد صلاح الحديدي.'
+    },
+    footer: {
+      bio: 'الموقع الرسمي والديوان الصوتي للسيد صلاح الحديدي — مساحةٌ أدبية دافئة تجمع مؤلفاته، وخواطره، وحكاياته، وذكريات الأشخاص، ومناجاته المسجّلة بصوته تحت سماءٍ صافية.',
+      colNav: 'التنقل',
+      colSanctuary: 'الأقسام الصوتية',
+      colAuthor: 'مساحة الكاتب',
+      authorGateBtn: 'بوابة الكاتب',
+      authorBarActive: 'وضع السيد صلاح مُفعّل',
+      authorBarRecord: 'تسجيل جديد',
+      authorBarBooks: 'الكتب',
+      authorBarSettings: 'الأمان والسحابة',
+      authorBarLock: 'قفل الجلسة',
+      lockedToast: 'تمّ قفل استوديو الكاتب والعودة إلى واجهة الزوار.',
+      openStudio: 'فتح استوديو التسجيل الصوتي',
+      exportBackup: 'حفظ نسخة احتياطية للتسجيلات',
+      copyright: '© السيد صلاح الحديدي — جميع الحقوق محفوظة.'
+    },
+    gate: {
+      title: 'بوابة السيد صلاح الحديدي',
+      subtitle: 'أدخل الرمز السري (من 4 إلى 6 أرقام) لفتح استوديو التسجيل والكتب والمذكرات الخاصة.',
+      clear: 'مسح',
+      remember: 'تذكّر هذا الجهاز (دخول تلقائي لاحقاً)',
+      unlockBtn: 'دخول استوديو الكاتب',
+      errorFormat: 'يرجى إدخال رمز سري من 4 إلى 6 أرقام.',
+      errorInvalid: 'الرمز السري غير صحيح، حاول مرة أخرى.',
+      errorNetwork: 'تعذّر الاتصال بالسحابة، يرجى التحقق من الإنترنت.',
+      welcomeToast: 'أهلاً بك يا سيد صلاح — استوديو الصوت مفتوح وجاهز الآن.',
+      localHint: 'الوضع المحلي التجريبي: الرمز الافتراضي هو 1950 (يمكنك تغييره فوراً من داخل الاستوديو).'
+    },
+    player: {
+      skyMode: 'وضع السماء',
+      speed: 'السرعة',
+      close: 'إغلاق المشغّل',
+      sampleNotice: 'موسيقى تأملية تجريبية حتى يرفع الكاتب صوته الحقيقي',
+      liveNotice: 'تسجيل صوتي بصوت السيد صلاح الحديدي',
+      cinemaEyebrow: 'سماء الاستماع والتأمّل',
+      cinemaExit: 'العودة إلى الموقع'
+    },
+    studio: {
+      title: 'استوديو السيد صلاح الحديدي',
+      subtitle: 'تحدّث فقط — بلا حاجة للكتابة. سجّل صوتك مباشرةً أو ارفع تسجيلاً من هاتفك ليُنشر فوراً.',
+      tabRecord: 'تسجيل صوتي جديد',
+      tabBooks: 'إدارة الكتب',
+      tabBackup: 'الأمان والسحابة والنسخ',
+      visibilityLabel: 'خصوصية التسجيل',
+      visPublicTitle: 'منشور للزوار',
+      visPublicSub: 'يظهر للجميع ويمكن مشاركته',
+      visPrivateTitle: 'خاص بالكاتب فقط',
+      visPrivateSub: 'لا يراه أي زائر — لك وحدك',
+      storageCloudBadge: 'متصل بتخزين Supabase السحابي',
+      storageLocalBadge: 'الوضع المحلي (جاهز للربط مع Supabase في ملف config.js)',
+      pinChangeTitle: 'تغيير الرمز السري للكاتب (PIN)',
+      pinCurrentLabel: 'الرمز السري الحالي',
+      pinNewLabel: 'الرمز السري الجديد (4 إلى 6 أرقام)',
+      pinSaveBtn: 'تحديث الرمز السري',
+      pinChangedToast: 'تمّ تحديث الرمز السري بنجاح!',
+      pinInvalidCurrentToast: 'الرمز السري الحالي غير صحيح.',
+      pinInvalidFormatToast: 'يجب أن يتكوّن الرمز الجديد من 4 إلى 6 أرقام فقط.',
+      uploadingCloudText: 'جارٍ رفع التسجيل إلى السحابة…',
+      readyToRecord: 'اضغط على الزر لتبدأ الحديث بهدوء',
+      recordingNow: 'جارٍ التسجيل الآن… تحدّث على سجيتك',
+      pausedNow: 'التسجيل متوقف مؤقتاً',
+      recordedReady: 'التسجيل جاهز للاستماع والنشر',
+      btnStop: 'إنهاء التسجيل',
+      btnPause: 'إيقاف مؤقت',
+      btnResume: 'استكمال',
+      btnRetry: 'إعادة التسجيل',
+      orUpload: 'أو ارفع ملفاً صوتياً جاهزاً من جهازك أو هاتفك (MP3, M4A, WAV)',
+      chooseFile: 'اختيار ملف صوتي',
+      catLabel: 'اختر القسم (بلمسة واحدة)',
+      titleLabel: 'عنوان التسجيل (اختياري تماماً — يُولَّد تلقائياً إن تركته فارغاً)',
+      titlePh: 'مثلاً: خاطرة مع غيم الصباح… أو اتركه فارغاً',
+      personLabel: 'اسم الشخص أو المناسبة (اختياري)',
+      personPh: 'مثلاً: ذكرى صديق قديم، موقف في بغداد…',
+      skyMoodLabel: 'أجواء اللحظة',
+      skyMoods: {
+        morning: 'سماء الصباح الصافية',
+        noon: 'غيم الظهيرة الأبيض',
+        sunset: 'دفء الغروب',
+        night: 'سكون المناجاة'
+      },
+      publishBtn: 'حفظ ونشر في المجلس الصوتي',
+      needAudioToast: 'يرجى تسجيل صوتك أولاً أو اختيار ملف صوتي من جهازك.',
+      micDeniedToast: 'تعذّر الوصول إلى الميكروفون. يمكنك السماح للميكروفون من المتصفح أو رفع ملف صوتي جاهز.',
+      publishedToast: 'تمّ حفظ ونشر تسجيلك الصوتي بنجاح في المجلس!',
+      bookTitleAr: 'عنوان الكتاب (بالعربية)',
+      bookTitleEn: 'عنوان الكتاب (بالإنجليزية — اختياري)',
+      bookYear: 'سنة الإصدار',
+      bookPages: 'عدد الصفحات',
+      bookDescAr: 'نبذة قصيرة عن الكتاب',
+      bookExcerptAr: 'مقتطف أدبي من الكتاب (اختياري)',
+      addBookSave: 'إضافة الكتاب إلى المكتبة',
+      bookAddedToast: 'تمّت إضافة الكتاب إلى المكتبة بنجاح!',
+      backupTitle: 'حفظ واستعادة أرشيفك الصوتي',
+      backupDesc: 'جميع تسجيلاتك تُحفظ بأمان داخل جهازك الآن. يمكنك تنزيل نسخة احتياطية كاملة أو استبدال صورة الكاتب الشخصية في قسم السيرة.',
+      exportBtn: 'تصدير نسخة احتياطية (JSON)',
+      portraitLabel: 'رفع صورة شخصية للسيد صلاح الحديدي (تظهر في قسم السيرة)',
+      portraitBtn: 'اختيار صورة شخصية',
+      portraitUpdatedToast: 'تم تحديث الصورة بنجاح!',
+      resetSamplesBtn: 'استعادة النماذج الافتراضية',
+      autoTitlePrefix: {
+        reflections: 'خاطرة صوتية',
+        stories: 'حكاية وموقف',
+        memories: 'ذكرى إنسانية',
+        munajat: 'مناجاة هادئة'
+      }
+    }
+  },
+  en: {
+    siteTitle: 'Sayed Salah Al-Hadidi — Author, Philosopher & Storyteller',
+    brandName: 'Sayed Salah Al-Hadidi',
+    brandSub: 'Author • Philosopher • Storyteller',
+    nav: {
+      voice: 'Voice Sanctuary',
+      about: 'Philosophy & Bio',
+      books: 'Published Books',
+      contact: 'Contact',
+      studio: 'Voice Studio',
+      langSwitch: 'العربية'
+    },
+    hero: {
+      badge: 'Beneath a Clear Blue Sky & Drifting White Clouds',
+      name: 'Sayed Salah Al-Hadidi',
+      roles: 'Author, Writer, Philosopher & Keeper of Human Stories',
+      quote: '“Some reflections are too wide to be confined by ink on paper; they were born to be spoken in a warm human voice—moving like white clouds across a clear blue sky, unhurried, honest, and close to the heart.”',
+      ctaListen: 'Enter the Voice Sanctuary',
+      ctaBooks: 'Explore Published Books',
+      ctaRecord: 'Record a Voice Reflection',
+      featuredPill: 'Featured Voice Entry',
+      featuredSky: 'Clear Noon Sky',
+      scrollHint: 'Step gently into the archive'
+    },
+    about: {
+      eyebrow: 'Spirit & Philosophy',
+      title: 'Where the clarity of the sky meets the warmth of a human story',
+      lead: 'A personal literary sanctuary uniting philosophical contemplation, published works, and living oral storytelling—heard directly in the author’s own voice.',
+      p1: 'Sayed Salah Al-Hadidi believes we read the world twice: once with our eyes when contemplating the quiet expanse of a clear blue sky and its drifting white clouds, and once with our hearts when listening to the stories, encounters, and memories that shape human souls.',
+      p2: 'This space was crafted both as a library for his books and as a living “Voice Diwan”—a frictionless personal sanctuary where he shares spontaneous reflections, real-life encounters with people, cherished memories, and quiet spiritual soliloquies (Munajat), recorded purely by voice without needing to type.',
+      caption: '“In a clear blue sky there is room for every question that has not yet found its words.”',
+      pillars: [
+        {
+          title: 'Philosophy of Clarity',
+          desc: 'Unhurried contemplation on meaning, time, and serenity inspired by the open sky.'
+        },
+        {
+          title: 'Spoken, Not Typed',
+          desc: 'Reflections, encounters, and memories preserved in the warmth of the living voice.'
+        },
+        {
+          title: 'Memory & Humanity',
+          desc: 'Intimate portraits of people, moments, and books that leave a lasting imprint.'
+        }
+      ]
+    },
+    sanctuary: {
+      eyebrow: 'The Personal Audio Archive',
+      title: 'The Voice Diwan — Reflections, Stories & Memories',
+      lead: 'Everything here is meant to be heard rather than read: spoken reflections, encounters, memories of people, and Munajat recorded directly by Sayed Salah Al-Hadidi.',
+      recordCta: 'Record New Voice Entry',
+      searchPlaceholder: 'Search titles or people…',
+      cats: {
+        all: 'All',
+        reflections: 'Reflections',
+        stories: 'Stories & Encounters',
+        memories: 'Memories of People',
+        munajat: 'Munajat',
+        private: 'Private (Author Only)'
+      },
+      sampleTag: 'Sample Audio Preview',
+      recordedTag: 'Recorded by the Author',
+      privateBadge: 'Author Only — Private',
+      skyModeBtn: 'Sky Mode',
+      shareBtn: 'Share Link',
+      shareCopiedToast: 'Direct voice link copied! Ready to paste in WhatsApp or any message.',
+      sharePrivateToast: 'This entry is private—switch it to Public first to share a link.',
+      sharedHighlightToast: 'Opened shared voice recording — press Play to listen.',
+      makePrivateBtn: 'Make Private',
+      makePublicBtn: 'Publish Publicly',
+      privacyUpdatedPrivate: 'Moved to Private — hidden from public visitors.',
+      privacyUpdatedPublic: 'Published publicly to the Voice Sanctuary.',
+      deleteBtn: 'Delete',
+      confirmDelete: 'Remove this audio recording from the Voice Sanctuary?',
+      emptyTitle: 'No voice recordings in this shelf yet',
+      emptyDesc: 'Click “Record New Voice Entry” to speak directly into your microphone or upload an audio file.',
+      personPrefix: 'In memory / encounter:'
+    },
+    interlude: {
+      quote: '“Whenever words grow narrow on the page, lift your gaze to a clear blue sky—there, white clouds find their path without noise, and so does wisdom.”',
+      author: '— Sayed Salah Al-Hadidi',
+      cta: 'Open Sky Listening Mode'
+    },
+    books: {
+      eyebrow: 'The Library',
+      title: 'Published Books & Literary Works',
+      lead: 'A curated shelf showcasing Sayed Salah Al-Hadidi’s books in philosophy, literature, and human reflection—ready to expand with every edition.',
+      addBookBtn: 'Add a Book',
+      readMore: 'Explore Book Details',
+      pagesLabel: 'pages',
+      sampleBookTag: 'Editable sample edition',
+      customBookTag: 'Author edition',
+      modalExcerptTitle: 'An Excerpt from the Book',
+      modalClose: 'Close'
+    },
+    contact: {
+      eyebrow: 'Correspondence & Lectures',
+      title: 'Write to the Author or Invite for a Talk',
+      lead: 'Open to letters from readers and listeners, cultural seminar invitations, philosophical dialogues, and publishing inquiries.',
+      infoTitle: 'A quiet room for thoughtful dialogue',
+      infoDesc: 'Whether you are a reader of Sayed Salah Al-Hadidi’s books, a listener of his voice archive, or hosting a literary salon—your note is warmly welcomed.',
+      highlights: [
+        'Literary salons & philosophical talks',
+        'Publishers, editions & translation inquiries',
+        'Listener reflections on the Voice Sanctuary'
+      ],
+      formName: 'Your Name',
+      formNamePh: 'Enter your full name…',
+      formEmail: 'Email Address',
+      formEmailPh: 'name@example.com',
+      formTopic: 'Subject',
+      topics: {
+        reflection: 'Note on a Voice Reflection or Book',
+        invitation: 'Invitation for a Seminar or Talk',
+        publishing: 'Publishing or Translation Inquiry',
+        other: 'Personal Correspondence'
+      },
+      formMessage: 'Your Message',
+      formMessagePh: 'Write your thoughts unhurriedly…',
+      submitBtn: 'Send Message',
+      sentToast: 'Your message has been received warmly. Thank you for writing to Sayed Salah Al-Hadidi.'
+    },
+    footer: {
+      bio: 'The official literary home and living Voice Sanctuary of Sayed Salah Al-Hadidi—gathering his books, spoken reflections, human encounters, memories, and Munajat beneath a clear blue sky.',
+      colNav: 'Explore',
+      colSanctuary: 'Voice Shelves',
+      colAuthor: 'Author Space',
+      authorGateBtn: 'Author Gate',
+      authorBarActive: 'Author Mode Active',
+      authorBarRecord: 'New Recording',
+      authorBarBooks: 'Books',
+      authorBarSettings: 'Security & Cloud',
+      authorBarLock: 'Lock Session',
+      lockedToast: 'Author Studio locked — returned to public visitor view.',
+      openStudio: 'Open Voice Recording Studio',
+      exportBackup: 'Download Archive Backup',
+      copyright: '© Sayed Salah Al-Hadidi — All rights reserved.'
+    },
+    gate: {
+      title: 'Sayed Salah Al-Hadidi’s Gate',
+      subtitle: 'Enter your 4–6 digit PIN to unlock Voice Recording, Books management, and private memos.',
+      clear: 'Clear',
+      remember: 'Remember this device (auto-unlock next time)',
+      unlockBtn: 'Unlock Author Studio',
+      errorFormat: 'Please enter a 4 to 6 digit numeric PIN.',
+      errorInvalid: 'Incorrect PIN. Please try again.',
+      errorNetwork: 'Could not reach cloud authentication. Check your connection.',
+      welcomeToast: 'Welcome, Sayed Salah — your Voice Studio is now unlocked.',
+      localHint: 'Local preview mode: default starter PIN is 1950 (changeable anytime inside Studio).'
+    },
+    player: {
+      skyMode: 'Sky Mode',
+      speed: 'Speed',
+      close: 'Close player',
+      sampleNotice: 'Gentle ambient preview until the author records his voice',
+      liveNotice: 'Spoken audio recorded by Sayed Salah Al-Hadidi',
+      cinemaEyebrow: 'Sky Listening Sanctuary',
+      cinemaExit: 'Return to Site'
+    },
+    studio: {
+      title: 'Sayed Salah Al-Hadidi’s Voice Studio',
+      subtitle: 'Simply speak—no typing needed. Record directly from your microphone or upload a voice memo to publish immediately.',
+      tabRecord: 'New Voice Recording',
+      tabBooks: 'Manage Books',
+      tabBackup: 'Security, Cloud & Backup',
+      visibilityLabel: 'Recording Privacy',
+      visPublicTitle: 'Public for Visitors',
+      visPublicSub: 'Visible to everyone & shareable',
+      visPrivateTitle: 'Private — Author Only',
+      visPrivateSub: 'Hidden from all visitors',
+      storageCloudBadge: 'Connected to Supabase Cloud Storage',
+      storageLocalBadge: 'Local Mode (ready for Supabase in js/config.js)',
+      pinChangeTitle: 'Change Author PIN',
+      pinCurrentLabel: 'Current PIN',
+      pinNewLabel: 'New PIN (4–6 numeric digits)',
+      pinSaveBtn: 'Update PIN',
+      pinChangedToast: 'Your Author PIN has been updated!',
+      pinInvalidCurrentToast: 'The current PIN is incorrect.',
+      pinInvalidFormatToast: 'New PIN must be 4 to 6 numeric digits.',
+      uploadingCloudText: 'Uploading audio to cloud…',
+      readyToRecord: 'Tap the button to begin speaking calmly',
+      recordingNow: 'Recording now… speak freely at your own pace',
+      pausedNow: 'Recording paused',
+      recordedReady: 'Your recording is ready to preview & publish',
+      btnStop: 'Finish Recording',
+      btnPause: 'Pause',
+      btnResume: 'Resume',
+      btnRetry: 'Re-record',
+      orUpload: 'Or upload an existing voice memo from your phone or computer (MP3, M4A, WAV)',
+      chooseFile: 'Choose Audio File',
+      catLabel: 'Choose a Shelf (one tap)',
+      titleLabel: 'Title (completely optional — auto-generated if left blank)',
+      titlePh: 'e.g., Morning Sky Reflection… or leave empty',
+      personLabel: 'Person or Moment Tag (optional)',
+      personPh: 'e.g., Memory of an old friend…',
+      skyMoodLabel: 'Atmosphere of the Moment',
+      skyMoods: {
+        morning: 'Clear Morning Sky',
+        noon: 'White Noon Clouds',
+        sunset: 'Warm Golden Dusk',
+        night: 'Quiet Munajat'
+      },
+      publishBtn: 'Save & Publish to Voice Sanctuary',
+      needAudioToast: 'Please record your voice or choose an audio file first.',
+      micDeniedToast: 'Microphone access was unavailable. Please allow microphone access or upload an audio file.',
+      publishedToast: 'Your spoken entry has been published to the Voice Sanctuary!',
+      bookTitleAr: 'Book Title (Arabic)',
+      bookTitleEn: 'Book Title (English — optional)',
+      bookYear: 'Publication Year',
+      bookPages: 'Pages',
+      bookDescAr: 'Short Book Description',
+      bookExcerptAr: 'Literary Excerpt (optional)',
+      addBookSave: 'Add Book to Library',
+      bookAddedToast: 'Book added to the library!',
+      backupTitle: 'Preserve & Customize Your Archive',
+      backupDesc: 'All recordings are saved safely on this device right away. Export a backup archive anytime or upload Sayed Salah’s personal portrait.',
+      exportBtn: 'Export Archive Backup (JSON)',
+      portraitLabel: 'Upload Personal Portrait of Sayed Salah Al-Hadidi (Biography section)',
+      portraitBtn: 'Choose Portrait Image',
+      portraitUpdatedToast: 'Portrait updated beautifully!',
+      resetSamplesBtn: 'Restore Sample Entries',
+      autoTitlePrefix: {
+        reflections: 'Voice Reflection',
+        stories: 'Story & Encounter',
+        memories: 'Cherished Memory',
+        munajat: 'Quiet Munajat'
+      }
+    }
+  }
+};
+
+export const SEED_VOICE_ENTRIES = [
+  {
+    id: 'sample-1',
+    category: 'reflections',
+    titleAr: 'في معنى الصفاء… حين نرفع أبصارنا إلى السماء',
+    titleEn: 'On the Meaning of Clarity — Looking Up at the Sky',
+    noteAr: 'خاطرة صوتية حول كيف يعلّمنا اتساع السماء الزرقاء وهدوء الغيوم البيضاء أن نُعيد ترتيب ضجيج الحياة.',
+    noteEn: 'A spoken meditation on how the open blue sky and unhurried white clouds teach us to quiet the noise of living.',
+    personAr: '',
+    personEn: '',
+    skyMood: 'morning',
+    duration: 142,
+    createdAt: '2026-11-28T09:15:00Z',
+    isSample: true,
+    samplePreset: 'skyMorning',
+    waveform: [28, 42, 60, 52, 74, 86, 68, 48, 62, 78, 92, 70, 56, 44, 65, 82, 76, 58, 40, 54, 72, 84, 64, 50, 38, 60, 74, 52, 42, 30]
+  },
+  {
+    id: 'sample-2',
+    category: 'stories',
+    titleAr: 'موقفٌ عابر مع شيخٍ في مقهى قديم',
+    titleEn: 'A Passing Encounter with an Elder in an Old Café',
+    noteAr: 'حكايةٌ واقعية عن جملةٍ واحدة قالها رجلٌ غريب ذات ظهيرة، فبقيت تتردد في الذاكرة سنواتٍ طويلة.',
+    noteEn: 'A true encounter about a single sentence spoken by a stranger one sunlit afternoon that stayed alive in memory for years.',
+    personAr: 'صاحب المقهى القديم',
+    personEn: 'The Elder at the Old Café',
+    skyMood: 'noon',
+    duration: 218,
+    createdAt: '2026-11-21T15:40:00Z',
+    isSample: true,
+    samplePreset: 'warmStory',
+    waveform: [22, 36, 54, 70, 62, 48, 80, 90, 72, 60, 44, 58, 76, 86, 68, 52, 64, 82, 74, 50, 42, 66, 78, 60, 46, 56, 68, 50, 36, 26]
+  },
+  {
+    id: 'sample-3',
+    category: 'memories',
+    titleAr: 'ذكرى صديقٍ كان يقرأ الوجوه قبل الكتب',
+    titleEn: 'In Memory of a Friend Who Read Faces Before Books',
+    noteAr: 'استعادةٌ دافئة لملامح صديقٍ راحل، وضحكته الهادئة، وكيف تبقى أرواح الأحبة حاضرةً في تفاصيلنا اليومية.',
+    noteEn: 'A warm remembrance of a departed friend, his gentle laughter, and how beloved souls linger in our everyday moments.',
+    personAr: 'ذكرى صديق الطفولة والفكر',
+    personEn: 'Memory of a Lifelong Friend',
+    skyMood: 'sunset',
+    duration: 186,
+    createdAt: '2026-11-12T17:20:00Z',
+    isSample: true,
+    samplePreset: 'goldenMemory',
+    waveform: [30, 48, 58, 66, 52, 44, 72, 84, 76, 62, 54, 40, 64, 78, 88, 70, 56, 48, 62, 74, 68, 52, 44, 58, 70, 62, 48, 38, 32, 24]
+  },
+  {
+    id: 'sample-4',
+    category: 'munajat',
+    titleAr: 'مناجاةٌ تحت غيمِ الفجر الأول',
+    titleEn: 'A Quiet Munajat Beneath First Dawn Clouds',
+    noteAr: 'همسٌ وجدانيٌّ هادئ بين الإنسان وربّه في لحظة انكشاف الفجر وهدوء الكون.',
+    noteEn: 'An intimate, tranquil invocation between the soul and the Divine at the hush of first light.',
+    personAr: '',
+    personEn: '',
+    skyMood: 'night',
+    duration: 164,
+    createdAt: '2026-11-05T05:30:00Z',
+    isSample: true,
+    samplePreset: 'sereneMunajat',
+    waveform: [24, 34, 46, 58, 68, 78, 64, 52, 46, 60, 74, 84, 72, 62, 50, 44, 58, 70, 80, 66, 54, 42, 52, 64, 58, 46, 38, 30, 26, 20]
+  }
+];
+
+export const SEED_BOOKS = [
+  {
+    id: 'book-1',
+    titleAr: 'هوامشُ تحت سماءٍ صافية',
+    titleEn: 'Margins Beneath a Clear Sky',
+    year: '2023',
+    pages: '248',
+    cover: 'assets/images/book-art-1.jpg',
+    isSample: true,
+    descAr: 'تأمّلات فلسفية وأدبية في معنى الطمأنينة، والغربة الإنسانية، والجمال الكامن في التفاصيل العابرة من الحياة.',
+    descEn: 'Philosophical and literary meditations on serenity, human longing, and the quiet beauty hidden in passing days.',
+    excerptAr: '«ليس الصفاءُ غيابَ الغيوم عن سمائك، بل قدرتُك على أن ترى في بياضِها المارّ دليلاً على أن السماءَ أوسعُ من كلّ ما يثقل القلب.»',
+    excerptEn: '“Clarity is not the absence of clouds from your sky; it is seeing in their drifting whiteness proof that the heavens are wider than whatever weighs upon the heart.”'
+  },
+  {
+    id: 'book-2',
+    titleAr: 'ذاكرةُ الوجوه والظلال',
+    titleEn: 'Memory of Faces and Shadows',
+    year: '2021',
+    pages: '312',
+    cover: 'assets/images/book-art-2.jpg',
+    isSample: true,
+    descAr: 'قراءات إنسانية وسردية في أثر الأشخاص الذين مرّوا بحياتنا وتركوا فينا حكمةً أو نبرةً لا تُنسى.',
+    descEn: 'Intimate literary portraits exploring the people who crossed our paths and left behind an unforgettable cadence of wisdom.',
+    excerptAr: '«نحن لا نحفظُ أسماءَ الناسِ في دفاترنا؛ بل نحفظُ ذلك النورَ الصغير الذي تركوه في أرواحنا يومَ التقينا بهم.»',
+    excerptEn: '“We do not keep people’s names in notebooks; we keep the small lantern of light they left in our souls the day our paths met.”'
+  },
+  {
+    id: 'book-3',
+    titleAr: 'مناجاةُ العابر نحو النور',
+    titleEn: 'Soliloquies of a Wayfarer Toward Light',
+    year: '2025',
+    pages: '196',
+    cover: 'assets/images/book-art-3.jpg',
+    isSample: true,
+    descAr: 'نصوصٌ وجدانية ومناجيات تجمع عمق السؤال الفلسفي برقة البوح الروحي ولطف العبارة العربية الأصيلة.',
+    descEn: 'Contemplative soliloquies uniting the depth of philosophical inquiry with the tenderness of spiritual devotion.',
+    excerptAr: '«يا من بسطتَ هذه السماءَ بلا عمد، ابسط في صدورنا سكينةً تشبه اتساعَها، وعلّمنا أن نُحسنَ الإصغاءَ للصمت قبل الكلام.»',
+    excerptEn: '“O You who spread this sky without pillars, spread within our hearts a stillness akin to its expanse, and teach us to listen to silence before speech.”'
+  }
+];
