@@ -346,13 +346,17 @@ export const SanctuaryStorage = {
 
   async getPortrait() {
     if (isCloudConfigured()) {
-      const res = await fetch(
-        `${SITE_CONFIG.supabaseUrl}/rest/v1/site_meta?key=eq.author_portrait&select=value`,
-        { headers: supabaseHeaders() }
-      );
-      if (!res.ok) return null;
-      const rows = await res.json();
-      return rows?.[0]?.value || null;
+      try {
+        const res = await fetch(
+          `${SITE_CONFIG.supabaseUrl}/rest/v1/site_meta?key=eq.author_portrait&select=value`,
+          { headers: supabaseHeaders() }
+        );
+        if (!res.ok) return null;
+        const rows = await res.json();
+        return rows?.[0]?.value || null;
+      } catch {
+        return null;
+      }
     }
     return idbGetMeta('author_portrait');
   },

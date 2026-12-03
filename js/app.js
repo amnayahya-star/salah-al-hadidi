@@ -701,12 +701,13 @@ function setupPinGate() {
     if (e.target.id === 'pinGateModal') closePinGateModal();
   });
 
-  // Physical keyboard support while PIN modal is open
+  // Physical keyboard support while PIN modal is open (supports both 0-9 and Arabic ٠-٩)
   window.addEventListener('keydown', (e) => {
     const pinModal = document.getElementById('pinGateModal');
     if (!pinModal.classList.contains('is-open')) return;
-    if (/^\d$/.test(e.key) && state.pinBuffer.length < 6) {
-      state.pinBuffer += e.key;
+    const normalizedDigit = e.key.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+    if (/^\d$/.test(normalizedDigit) && state.pinBuffer.length < 6) {
+      state.pinBuffer += normalizedDigit;
       document.getElementById('pinErrorMsg').textContent = '';
       renderPinDots(false);
     } else if (e.key === 'Backspace') {

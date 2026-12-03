@@ -82,38 +82,45 @@ export const AuthorAuth = {
 
     // Cloud Mode: Real Supabase Auth sign-in behind the simple PIN
     if (isCloudConfigured()) {
-      try {
-        const res = await fetch(
-          `${SITE_CONFIG.supabaseUrl}/auth/v1/token?grant_type=password`,
-          {
-            method: 'POST',
-            headers: {
-              apikey: SITE_CONFIG.supabaseAnonKey,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              email: SITE_CONFIG.authorEmail,
-              password: `${SITE_CONFIG.pinPasswordPrefix}${cleanPin}`
-            })
-          }
-        );
+      const candidates = [`${SITE_CONFIG.pinPasswordPrefix}${cleanPin}`];
+      if (cleanPin.length >= 6) {
+        candidates.push(cleanPin);
+      }
 
-        if (!res.ok) {
-          return { ok: false, reason: 'INVALID' };
+      try {
+        for (const password of candidates) {
+          const res = await fetch(
+            `${SITE_CONFIG.supabaseUrl}/auth/v1/token?grant_type=password`,
+            {
+              method: 'POST',
+              headers: {
+                apikey: SITE_CONFIG.supabaseAnonKey,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                email: SITE_CONFIG.authorEmail,
+                password
+              })
+            }
+          );
+
+          if (res.ok) {
+            const data = await res.json();
+            const expiresInMs = (data.expires_in || 3600) * 1000;
+            saveStoredSession(
+              {
+                authenticated: true,
+                mode: 'cloud',
+                accessToken: data.access_token,
+                refreshToken: data.refresh_token,
+                expiresAt: Date.now() + expiresInMs - 60_000
+              },
+              rememberDevice
+            );
+            return { ok: true, mode: 'cloud' };
+          }
         }
-        const data = await res.json();
-        const expiresInMs = (data.expires_in || 3600) * 1000;
-        saveStoredSession(
-          {
-            authenticated: true,
-            mode: 'cloud',
-            accessToken: data.access_token,
-            refreshToken: data.refresh_token,
-            expiresAt: Date.now() + expiresInMs - 60_000
-          },
-          rememberDevice
-        );
-        return { ok: true, mode: 'cloud' };
+        return { ok: false, reason: 'INVALID' };
       } catch {
         return { ok: false, reason: 'NETWORK' };
       }
