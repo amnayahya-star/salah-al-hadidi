@@ -305,13 +305,37 @@ html[dir="rtl"] .mobile-nav-panel {
 }
 
 .hero-sky-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 35%;
-  transform: scale(1.06);
-  animation: skyBreathe 34s ease-in-out infinite alternate;
+  transform: scale(1.04);
   filter: saturate(1.05) contrast(1.02);
+}
+
+.hero-sky-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-soft);
+  pointer-events: none;
+}
+
+.hero-sky-video.is-ready {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sky-video,
+  .sky-cinema-video {
+    display: none;
+  }
 }
 
 @keyframes skyBreathe {

@@ -886,6 +886,11 @@ function openSkyCinema(trackId) {
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
+
+  const cinemaVid = document.getElementById('cinemaSkyVideo');
+  if (cinemaVid) {
+    cinemaVid.play().then(() => cinemaVid.classList.add('is-ready')).catch(() => {});
+  }
   syncPlayerUI();
 }
 
@@ -894,6 +899,7 @@ function closeSkyCinema() {
   modal.classList.remove('is-open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
+  document.getElementById('cinemaSkyVideo')?.pause();
 }
 
 function openStudioModal(initialTab = 'record') {
@@ -1534,6 +1540,39 @@ function setupScrollReveal() {
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 }
 
+function setupSkyVideos() {
+  const heroVideo = document.getElementById('heroSkyVideo');
+  if (!heroVideo) return;
+
+  const markReady = () => heroVideo.classList.add('is-ready');
+  if (heroVideo.readyState >= 2) {
+    markReady();
+  } else {
+    heroVideo.addEventListener('loadeddata', markReady, { once: true });
+    heroVideo.addEventListener('playing', markReady, { once: true });
+  }
+
+  heroVideo.play().catch(() => {});
+
+  // Save battery by pausing hero video when scrolled completely out of view
+  const heroSection = heroVideo.closest('.hero');
+  if (heroSection && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            heroVideo.play().catch(() => {});
+          } else {
+            heroVideo.pause();
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(heroSection);
+  }
+}
+
 /* --------------------------------------------------------------------------
    Boot Sequence
    -------------------------------------------------------------------------- */
@@ -1550,6 +1589,7 @@ async function init() {
     syncPlayerUI();
   });
 
+  setupSkyVideos();
   setupPinGate();
   setupVoiceStudio();
   bindEvents();
