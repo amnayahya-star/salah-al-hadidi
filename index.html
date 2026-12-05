@@ -9,6 +9,8 @@
   <!-- Editorial Arabic & English Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://mcvaytgsabnqumdeftbc.supabase.co" crossorigin />
+  <link rel="preload" as="image" href="assets/images/sky-hero.webp" type="image/webp" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles/tokens.css" />
@@ -113,19 +115,20 @@
   <main id="top">
     <section class="hero">
       <div class="hero-sky-canvas" aria-hidden="true">
-        <img src="assets/images/sky-hero.jpg" alt="" class="hero-sky-img" />
+        <picture>
+          <source srcset="assets/images/sky-hero.webp" type="image/webp" />
+          <img src="assets/images/sky-hero.jpg" alt="" class="hero-sky-img" fetchpriority="high" decoding="async" />
+        </picture>
         <video
           class="hero-sky-video"
           id="heroSkyVideo"
-          autoplay
           muted
           loop
           playsinline
-          preload="auto"
-          poster="assets/images/sky-hero.jpg"
-        >
-          <source src="assets/videos/sky-clouds.mp4" type="video/mp4" />
-        </video>
+          preload="none"
+          data-src-webm="assets/videos/sky-clouds.webm"
+          data-src-mp4="assets/videos/sky-clouds.mp4"
+        ></video>
       </div>
       <div class="hero-atmosphere" aria-hidden="true"></div>
       <div class="hero-clouds-drift" aria-hidden="true"></div>
@@ -226,7 +229,10 @@
     <section class="section" style="padding-block: 24px 64px;">
       <div class="container">
         <div class="sky-interlude reveal">
-          <img src="assets/images/sky-sanctuary.jpg" alt="" class="sky-interlude-bg" />
+          <picture>
+            <source srcset="assets/images/sky-sanctuary.webp" type="image/webp" />
+            <img src="assets/images/sky-sanctuary.jpg" alt="" class="sky-interlude-bg" loading="lazy" decoding="async" />
+          </picture>
           <p class="sky-interlude-quote" data-i18n="interlude.quote">
             «حين تضيق الكلمات على الورق، ارفع رأسك إلى سماءٍ زرقاءَ صافية… هناك تجد الغيومُ البيضاء طريقها بلا ضجيج، وكذلك الحكمة.»
           </p>
@@ -248,7 +254,7 @@
       <div class="container bio-grid">
         <div class="bio-visual-frame reveal">
           <div class="bio-visual-inner">
-            <img src="assets/images/philosopher-study.jpg" alt="مكتب السيد صلاح الحديدي المطل على السماء الزرقاء" id="authorPortraitImg" />
+            <img src="assets/images/philosopher-study.webp" alt="مكتب السيد صلاح الحديدي المطل على السماء الزرقاء" id="authorPortraitImg" loading="lazy" decoding="async" />
             <div class="bio-visual-caption" data-i18n="about.caption">
               «في السماء الزرقاء الصافية متّسعٌ لكلّ سؤالٍ لم يجد بعدُ كلماته.»
             </div>
@@ -452,7 +458,7 @@
        Full-Screen "Sky Listening Mode" (سماء الاستماع والتأمّل)
        ====================================================================== -->
   <div class="sky-cinema-modal" id="skyCinemaModal" aria-hidden="true">
-    <img src="assets/images/sky-sanctuary.jpg" alt="" class="sky-cinema-bg" />
+    <img src="assets/images/sky-sanctuary.webp" alt="" class="sky-cinema-bg" loading="lazy" decoding="async" />
     <video
       class="sky-cinema-video"
       id="cinemaSkyVideo"
@@ -460,11 +466,10 @@
       loop
       playsinline
       preload="none"
-      poster="assets/images/sky-sanctuary.jpg"
+      data-src-webm="assets/videos/sky-clouds.webm"
+      data-src-mp4="assets/videos/sky-clouds.mp4"
       aria-hidden="true"
-    >
-      <source src="assets/videos/sky-clouds.mp4" type="video/mp4" />
-    </video>
+    ></video>
 
     <div class="sky-cinema-top">
       <div class="hero-badge" style="margin-bottom:0;">

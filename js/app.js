@@ -136,8 +136,12 @@ async function syncAuthorModeUI() {
     state.activeCategory = 'all';
   }
 
-  state.voices = await SanctuaryStorage.getVoices(state.isAuthor);
-  state.books = await SanctuaryStorage.getBooks();
+  const [voices, books] = await Promise.all([
+    SanctuaryStorage.getVoices(state.isAuthor),
+    SanctuaryStorage.getBooks()
+  ]);
+  state.voices = voices;
+  state.books = books;
 
   updateStorageStatusPill();
   renderCategoryTabs();
@@ -511,6 +515,14 @@ function isCustomBookCover(cover) {
   return Boolean(cover && !cover.startsWith('assets/images/book-art-'));
 }
 
+function resolveDisplayCover(cover) {
+  const src = cover || 'assets/images/book-art-1.jpg';
+  if (/^assets\/images\/book-art-[1-3]\.jpg$/i.test(src)) {
+    return src.replace(/\.jpg$/i, '.webp');
+  }
+  return src;
+}
+
 function renderBooksGrid() {
   const grid = document.getElementById('booksGrid');
 
@@ -538,11 +550,12 @@ function renderBooksGrid() {
       const title = state.lang === 'en' ? book.titleEn || book.titleAr : book.titleAr;
       const desc = state.lang === 'en' ? book.descEn || book.descAr : book.descAr;
       const cover = book.cover || 'assets/images/book-art-1.jpg';
+      const displayCover = resolveDisplayCover(cover);
       const customCover = isCustomBookCover(cover);
       return `
         <article class="book-card">
           <div class="book-cover-stage ${customCover ? 'has-custom-cover' : ''}">
-            <img src="${cover}" alt="${escapeHtml(title)}" loading="lazy" />
+            <img src="${displayCover}" alt="${escapeHtml(title)}" loading="lazy" decoding="async" />
             <div class="book-cover-overlay"></div>
             <div class="book-cover-spine"></div>
             <div class="book-cover-typography">
@@ -601,11 +614,11 @@ function renderStudioBooksList() {
   listEl.innerHTML = state.books
     .map((book) => {
       const title = state.lang === 'en' ? book.titleEn || book.titleAr : book.titleAr;
-      const cover = book.cover || 'assets/images/book-art-1.jpg';
+      const cover = resolveDisplayCover(book.cover);
       return `
         <div class="studio-book-row">
           <div class="studio-book-row-left">
-            <img src="${cover}" alt="" class="studio-book-mini-cover" />
+            <img src="${cover}" alt="" class="studio-book-mini-cover" loading="lazy" decoding="async" />
             <div style="min-width:0;">
               <div class="studio-book-row-title">${escapeHtml(title)}</div>
               <div class="studio-book-row-meta">${escapeHtml(book.year || '—')} • ${escapeHtml(book.pages || '—')} ${t('books.pagesLabel')}</div>
@@ -888,7 +901,8 @@ function openSkyCinema(trackId) {
   document.body.classList.add('modal-open');
 
   const cinemaVid = document.getElementById('cinemaSkyVideo');
-  if (cinemaVid) {
+  if (cinemaVid && shouldLoadAmbientVideo()) {
+    hydrateSkyVideoSources(cinemaVid);
     cinemaVid.play().then(() => cinemaVid.classList.add('is-ready')).catch(() => {});
   }
   syncPlayerUI();
@@ -1540,27 +1554,76 @@ function setupScrollReveal() {
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 }
 
+function shouldLoadAmbientVideo() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return false;
+  }
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn) {
+    if (conn.saveData) return false;
+    if (conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g') return false;
+  }
+  return true;
+}
+
+function hydrateSkyVideoSources(videoEl) {
+  if (!videoEl || videoEl.dataset.hydrated === '1') return;
+  const webm = videoEl.dataset.srcWebm;
+  const mp4 = videoEl.dataset.srcMp4;
+  if (webm) {
+    const s = document.createElement('source');
+    s.src = webm;
+    s.type = 'video/webm';
+    videoEl.appendChild(s);
+  }
+  if (mp4) {
+    const s = document.createElement('source');
+    s.src = mp4;
+    s.type = 'video/mp4';
+    videoEl.appendChild(s);
+  }
+  videoEl.dataset.hydrated = '1';
+  videoEl.preload = 'metadata';
+  videoEl.load();
+}
+
 function setupSkyVideos() {
   const heroVideo = document.getElementById('heroSkyVideo');
-  if (!heroVideo) return;
+  if (!heroVideo || !shouldLoadAmbientVideo()) return;
 
-  const markReady = () => heroVideo.classList.add('is-ready');
-  if (heroVideo.readyState >= 2) {
-    markReady();
+  const heroSection = heroVideo.closest('.hero');
+  let heroInView = true;
+
+  const markReady = () => {
+    heroVideo.classList.add('is-ready');
+    heroSection?.classList.add('is-video-playing');
+  };
+
+  heroVideo.addEventListener('playing', markReady, { once: true });
+  heroVideo.addEventListener('loadeddata', markReady, { once: true });
+
+  const startHeroVideo = () => {
+    hydrateSkyVideoSources(heroVideo);
+    if (heroInView && !document.hidden) {
+      heroVideo.play().catch(() => {});
+    }
+  };
+
+  // Defer video network fetch slightly so hero image, fonts, and cloud data paint first
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(startHeroVideo, { timeout: 350 });
   } else {
-    heroVideo.addEventListener('loadeddata', markReady, { once: true });
-    heroVideo.addEventListener('playing', markReady, { once: true });
+    window.setTimeout(startHeroVideo, 180);
   }
 
-  heroVideo.play().catch(() => {});
-
-  // Save battery by pausing hero video when scrolled completely out of view
-  const heroSection = heroVideo.closest('.hero');
+  // Save CPU/battery by pausing hero video when scrolled out of view or tab is hidden
   if (heroSection && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          heroInView = entry.isIntersecting;
+          if (heroVideo.dataset.hydrated !== '1') return;
+          if (heroInView && !document.hidden) {
             heroVideo.play().catch(() => {});
           } else {
             heroVideo.pause();
@@ -1571,6 +1634,15 @@ function setupSkyVideos() {
     );
     io.observe(heroSection);
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (heroVideo.dataset.hydrated !== '1') return;
+    if (document.hidden) {
+      heroVideo.pause();
+    } else if (heroInView) {
+      heroVideo.play().catch(() => {});
+    }
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -1579,23 +1651,28 @@ function setupSkyVideos() {
 async function init() {
   await SanctuaryStorage.init();
 
-  const savedPortrait = await SanctuaryStorage.getPortrait();
-  if (savedPortrait) {
-    document.getElementById('authorPortraitImg').src = savedPortrait;
-  }
-
   audioPlayer = new SanctuaryAudioPlayer((playerState) => {
     state.player = playerState;
     syncPlayerUI();
   });
 
-  setupSkyVideos();
   setupPinGate();
   setupVoiceStudio();
   bindEvents();
-  await syncAuthorModeUI();
   applyLanguage();
   setupScrollReveal();
+  setupSkyVideos();
+
+  // Fetch cloud portrait + voices + books in parallel instead of blocking first paint
+  const [savedPortrait] = await Promise.all([
+    SanctuaryStorage.getPortrait(),
+    syncAuthorModeUI()
+  ]);
+
+  if (savedPortrait) {
+    document.getElementById('authorPortraitImg').src = savedPortrait;
+  }
+
   handleSharedVoiceDeepLink();
 }
 
