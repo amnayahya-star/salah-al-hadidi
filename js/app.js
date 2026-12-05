@@ -1570,21 +1570,30 @@ function hydrateSkyVideoSources(videoEl) {
   if (!videoEl || videoEl.dataset.hydrated === '1') return;
   const webm = videoEl.dataset.srcWebm;
   const mp4 = videoEl.dataset.srcMp4;
-  if (webm) {
-    const s = document.createElement('source');
-    s.src = webm;
-    s.type = 'video/webm';
-    videoEl.appendChild(s);
+  const canWebm = Boolean(webm && videoEl.canPlayType && videoEl.canPlayType('video/webm; codecs="vp9"'));
+  const primarySrc = canWebm ? webm : mp4;
+  if (!primarySrc) return;
+
+  videoEl.muted = true;
+  videoEl.defaultMuted = true;
+  videoEl.playsInline = true;
+  videoEl.preload = 'auto';
+
+  if (canWebm && mp4) {
+    videoEl.addEventListener(
+      'error',
+      () => {
+        if (videoEl.dataset.fallbackTried === '1') return;
+        videoEl.dataset.fallbackTried = '1';
+        videoEl.src = mp4;
+        videoEl.play().catch(() => {});
+      },
+      { once: true }
+    );
   }
-  if (mp4) {
-    const s = document.createElement('source');
-    s.src = mp4;
-    s.type = 'video/mp4';
-    videoEl.appendChild(s);
-  }
+
+  videoEl.src = primarySrc;
   videoEl.dataset.hydrated = '1';
-  videoEl.preload = 'metadata';
-  videoEl.load();
 }
 
 function setupSkyVideos() {
@@ -1601,19 +1610,23 @@ function setupSkyVideos() {
 
   heroVideo.addEventListener('playing', markReady, { once: true });
   heroVideo.addEventListener('loadeddata', markReady, { once: true });
+  heroVideo.addEventListener('canplay', markReady, { once: true });
 
   const startHeroVideo = () => {
     hydrateSkyVideoSources(heroVideo);
+    if (heroVideo.readyState >= 2) {
+      markReady();
+    }
     if (heroInView && !document.hidden) {
-      heroVideo.play().catch(() => {});
+      heroVideo.play().then(markReady).catch(() => {});
     }
   };
 
   // Defer video network fetch slightly so hero image, fonts, and cloud data paint first
   if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(startHeroVideo, { timeout: 350 });
+    window.requestIdleCallback(startHeroVideo, { timeout: 250 });
   } else {
-    window.setTimeout(startHeroVideo, 180);
+    window.setTimeout(startHeroVideo, 120);
   }
 
   // Save CPU/battery by pausing hero video when scrolled out of view or tab is hidden
