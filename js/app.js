@@ -1568,31 +1568,14 @@ function shouldLoadAmbientVideo() {
 
 function hydrateSkyVideoSources(videoEl) {
   if (!videoEl || videoEl.dataset.hydrated === '1') return;
-  const webm = videoEl.dataset.srcWebm;
-  const mp4 = videoEl.dataset.srcMp4;
-  const canWebm = Boolean(webm && videoEl.canPlayType && videoEl.canPlayType('video/webm; codecs="vp9"'));
-  const primarySrc = canWebm ? webm : mp4;
-  if (!primarySrc) return;
+  const src = videoEl.dataset.src;
+  if (!src) return;
 
   videoEl.muted = true;
   videoEl.defaultMuted = true;
   videoEl.playsInline = true;
   videoEl.preload = 'auto';
-
-  if (canWebm && mp4) {
-    videoEl.addEventListener(
-      'error',
-      () => {
-        if (videoEl.dataset.fallbackTried === '1') return;
-        videoEl.dataset.fallbackTried = '1';
-        videoEl.src = mp4;
-        videoEl.play().catch(() => {});
-      },
-      { once: true }
-    );
-  }
-
-  videoEl.src = primarySrc;
+  videoEl.src = src;
   videoEl.dataset.hydrated = '1';
 }
 
